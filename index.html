@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人格化转型·项目全景</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0b1a;
+    --card: #13132b;
+    --border: #25254a;
+    --text: #e4e4ef;
+    --muted: #8888aa;
+    --dim: #555577;
+    --p1: #818cf8; --p2: #a78bfa; --p3: #c084fc;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --grad1: linear-gradient(135deg, #6366f1, #a78bfa);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,11,26,0.88); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; gap: 8px; padding: 12px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    padding: 6px 16px; border-radius: 8px; transition: all .2s;
+  }
+  nav a:hover, nav a.active { color: var(--p1); background: rgba(99,102,241,.12); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 100px 24px 60px;
+    background: radial-gradient(ellipse at 50% 20%, rgba(99,102,241,.12) 0%, transparent 60%);
+  }
+  .hero .tag {
+    display: inline-block; padding: 6px 18px; border: 1px solid rgba(129,140,248,.3);
+    border-radius: 100px; font-size: 13px; color: var(--p1); margin-bottom: 28px;
+    background: rgba(99,102,241,.08);
+  }
+  .hero h1 { font-size: 38px; font-weight: 700; margin-bottom: 12px; }
+  .hero h1 em { font-style: normal; background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 48px; line-height: 1.7; }
+  .hero-row { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .hero-stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 28px; min-width: 160px; }
+  .hero-stat .n { font-size: 30px; font-weight: 800; display: block; }
+  .hero-stat .l { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* === SECTION === */
+  .sec { max-width: 1000px; margin: 0 auto; padding: 80px 24px; }
+  .sec-head { margin-bottom: 40px; }
+  .sec-head .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; background: var(--grad1); border-radius: 8px;
+    font-size: 13px; font-weight: 700; color: #fff; margin-right: 12px;
+  }
+  .sec-head h2 { font-size: 26px; font-weight: 700; }
+  .sec-head .desc { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+  /* === CARDS === */
+  .grid-2, .grid-3, .grid-4 { display: grid; gap: 18px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 768px) { .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; transition: transform .25s;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .card .val { font-size: 26px; font-weight: 800; margin-top: 8px; }
+
+  /* === STORY BLOCK === */
+  .story {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px; margin: 24px 0;
+  }
+  .story .label {
+    font-size: 12px; color: var(--amber); letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .story h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .story .quote {
+    border-left: 3px solid var(--p1); padding: 12px 20px; margin: 16px 0;
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+  }
+
+  /* === FLOW === */
+  .flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 28px 0; }
+  .fn {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; text-align: center; min-width: 140px;
+  }
+  .fn .fs { font-size: 11px; color: var(--p1); margin-bottom: 4px; }
+  .fn .ft { font-size: 14px; font-weight: 600; }
+  .fn .fu { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .fa { font-size: 22px; color: var(--p1); flex-shrink: 0; }
+
+  /* === STAGES === */
+  .stages { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+  .stage {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; flex: 1; min-width: 160px; position: relative;
+  }
+  .stage .sn { font-size: 28px; font-weight: 800; color: var(--p1); opacity: .25; position: absolute; top: 8px; right: 12px; }
+  .stage h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .stage p { font-size: 13px; color: var(--muted); }
+
+  /* === TABLE === */
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+  .tbl th { background: rgba(99,102,241,.1); padding: 12px 18px; font-size: 13px; font-weight: 600; color: var(--p1); text-align: left; }
+  .tbl td { padding: 12px 18px; font-size: 14px; color: var(--muted); border-top: 1px solid rgba(37,37,74,.5); }
+  .tbl .good { color: var(--green); font-weight: 700; }
+  .tbl .warn { color: var(--amber); }
+
+  /* === BAR === */
+  .bar-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+  .bar-label { font-size: 13px; color: var(--muted); min-width: 90px; text-align: right; }
+  .bar-track { height: 28px; background: rgba(248,113,113,.08); border-radius: 8px; flex: 1; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 13px; font-weight: 700; color: #fff; transition: width 1.2s ease; }
+  .bar-fill.r { background: linear-gradient(90deg, #ef4444, #f87171); }
+  .bar-fill.a { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  .bar-fill.g { background: linear-gradient(90deg, #10b981, #34d399); }
+
+  /* === ROADMAP === */
+  .road { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .road { grid-template-columns: 1fr; } }
+  .rm {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; position: relative; overflow: hidden;
+  }
+  .rm::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .rm.done::before { background: var(--green); }
+  .rm.now::before { background: var(--grad1); }
+  .rm.next::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  .rm .tag { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+  .rm .tag.g { background: rgba(52,211,153,.15); color: var(--green); }
+  .rm .tag.p { background: rgba(129,140,248,.15); color: var(--p1); }
+  .rm .tag.a { background: rgba(251,191,36,.15); color: var(--amber); }
+
+  /* === CHART === */
+  .chart-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .chart-wrap h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .chart-box { width: 100%; height: 280px; }
+
+  /* === SUMMARY === */
+  .big-quote {
+    text-align: center; padding: 48px 24px;
+    background: var(--card); border: 1px solid var(--p1); border-radius: 18px;
+    max-width: 680px; margin: 0 auto;
+  }
+  .big-quote .pre { font-size: 12px; color: var(--p1); letter-spacing: 2px; margin-bottom: 12px; }
+  .big-quote .main { font-size: 20px; font-weight: 700; line-height: 1.7; }
+
+  /* === FOOTER === */
+  footer { text-align: center; padding: 32px; color: var(--dim); font-size: 12px; border-top: 1px solid var(--border); margin-top: 40px; }
+
+  .fade { opacity: 0; transform: translateY(16px); transition: all .5s ease; }
+  .fade.on { opacity: 1; transform: translateY(0); }
+
+  .data-note { font-size: 11px; color: var(--dim); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="active">总览</a>
+  <a href="#bg">背景</a>
+  <a href="#how">方法</a>
+  <a href="#result">结果</a>
+  <a href="#future">未来</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="tag">人格化转型项目 · 全景</div>
+  <h1>让快手作者从<em>"内容机器"变成"真实的人"</em></h1>
+  <p class="sub">
+    我们发现大量快手作者的内容有爆发力、但没有"人味"——<br/>
+    观众追的是"事"而不是"人"，导致作者涨粉却无法变现。<br/>
+    我们设计了一套体系，在情感品类验证后，正在推向全品类。
+  </p>
+  <div class="hero-row">
+    <div class="hero-stat"><span class="n" style="color:var(--green)">+309%</span><span class="l">2d4k 有效供给提升</span></div>
+    <div class="hero-stat"><span class="n" style="color:var(--amber)">88.4%</span><span class="l">零到一转型成功率</span></div>
+    <div class="hero-stat"><span class="n" style="color:var(--p1)">1.9万</span><span class="l">待转型作者规模</span></div>
+    <div class="hero-stat"><span class="n" style="color:var(--green)">119人</span><span class="l">首批完成转型</span></div>
+  </div>
+</section>
+
+<!-- ═══ 背景 ═══ -->
+<section class="sec" id="bg">
+  <div class="sec-head fade">
+    <span class="num">1</span>
+    <h2>背景：我们发现了什么问题</h2>
+    <p class="desc">一个具体案例，引出了一个 1.9 万人的结构性问题</p>
+  </div>
+
+  <!-- Story: 飞姐111 -->
+  <div class="story fade">
+    <div class="label">● 起点：一个反常的案例</div>
+    <h3>飞姐 111 —— 176 万粉作者，一开播就掉粉</h3>
+    <div class="quote">
+      飞姐是快手情感博主，176 万粉丝。她的短视频分享率高达 91%，爆发力很强，快速涨到了 T2。
+      但她一开直播就掉粉——场均在线 259 人，可粉丝流失速度比涨粉还快。<br/><br/>
+      诊断后发现：她的问题不在直播。她的短视频靠"高分享选题"吸引人，但用户记住的是"这个情感故事好看"，
+      而不是"飞姐这个人值得信"。<strong>人蹭了事的热度，而不是事因人气。</strong>
+    </div>
+    <p style="color:var(--muted);font-size:14px;">
+      真正有人格化的作者，应该是"无论他说啥、观众都愿意看，卖啥都愿意买单"——这之间的链接是作者本人的人格魅力。
+      飞姐缺的，正是这个。
+    </p>
+  </div>
+
+  <!-- Scale -->
+  <div class="grid-2 fade" style="margin-top:24px;">
+    <div class="card">
+      <h3>这不是个案，是结构性问题</h3>
+      <p>泛知识 T4+ 作者中有 <strong style="color:var(--red)">1.9 万人</strong>（占 65%）是"非关注页强势"作者——<br/>
+      关注页占比不到 30%，观众只看内容不看人。其中 2,817 人与飞姐情况类似：有直播意愿、公域分发不错、但私域转化极差。</p>
+    </div>
+    <div class="card">
+      <h3>缺乏人格化，直接伤害变现</h3>
+      <p>非关注页强势作者的人均月收入，<strong style="color:var(--red)">只有关注页强势作者的十分之一</strong>。<br/>
+      不解决人格化问题，这些作者永远只能"蹭热度涨粉"，无法把粉丝变成愿意付费的用户。</p>
+    </div>
+  </div>
+
+  <!-- Author types -->
+  <div class="grid-3 fade" style="margin-top:18px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">📺</div>
+      <h3 style="color:var(--red)">关注页弱势</h3>
+      <div class="val" style="color:var(--red)">53.3%</div>
+      <p>关注页占比 &lt; 30%<br/>泛知识 T3+ 占比过半<br/>粉丝认事不认人</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">📱</div>
+      <h3 style="color:var(--amber)">关注页常规</h3>
+      <p style="margin-top:16px;">关注页占比 30%-70%<br/>中间过渡状态</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">⭐</div>
+      <h3 style="color:var(--green)">关注页强势</h3>
+      <p style="margin-top:16px;">关注页占比 ≥ 70%<br/>粉丝认人不认事<br/>直播变现能力强</p>
+    </div>
+  </div>
+
+  <p class="fade" style="color:var(--muted);font-size:14px;margin-top:20px;text-align:center;">
+    👆 人格化转型的目标，就是让"关注页弱势"的作者变成"关注页强势"。
+  </p>
+</section>
+
+<!-- ═══ 方法 ═══ -->
+<section class="sec" id="how">
+  <div class="sec-head fade">
+    <span class="num">2</span>
+    <h2>方法：我们怎么做的</h2>
+    <p class="desc">一套完整的体系：先分级 → 再培训 → 最后审核把关</p>
+  </div>
+
+  <!-- Author classification -->
+  <h4 style="font-size:15px;font-weight:600;margin-bottom:12px;" class="fade">第一步：把作者分成三级，知道谁需要转型</h4>
+  <div class="grid-3 fade">
+    <div class="card">
+      <h3 style="color:var(--red)">❌ 非人格化</h3>
+      <p>二创搬运、AI 生成、纯文案配音、杂乱随手拍——没有真人主体，<strong>是转型的主要对象</strong>。</p>
+      <div class="data-note">判定：近 20 条作品中无人格化主体</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">🟡 普通人格化</h3>
+      <p>有真人出镜 + 真人声音，近 20 条作品中 ≥16 条主体一致。有人格化基础，但内容可能杂乱或不垂直。</p>
+      <div class="data-note">判定：近 20 条 ≥16 条有一致主体，视频 ≥10 秒</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">✅ 优质人格化</h3>
+      <p>有鲜明的人设形象 + 能满足某种用户需求。这种人观众会主动追更、愿意付费，<strong>但难以规模化批量打造</strong>。</p>
+      <div class="data-note">判定：鲜明主体形象 + 满足用户需求，排除技术瑕疵</div>
+    </div>
+  </div>
+
+  <!-- Five stages -->
+  <h4 style="font-size:15px;font-weight:600;margin:32px 0 12px;" class="fade">第二步：五关渐进式培训，让作者一步步完成转型</h4>
+  <div class="flow fade">
+    <div class="fn"><div class="fs">第1关</div><div class="ft">人设一句话</div><div class="fu">我是__，人设是__</div></div>
+    <div class="fa">→</div>
+    <div class="fn"><div class="fs">第2关</div><div class="ft">主页装修</div><div class="fu">头像·昵称·签名</div></div>
+    <div class="fa">→</div>
+    <div class="fn"><div class="fs">第3关</div><div class="ft">内容发布节奏</div><div class="fu">低·中·高三档</div></div>
+    <div class="fa">→</div>
+    <div class="fn"><div class="fs">第4关</div><div class="ft">人格化作品创作</div><div class="fu">有立场·有活人感</div></div>
+    <div class="fa">→</div>
+    <div class="fn"><div class="fs">第5关</div><div class="ft">长期坚持输出</div><div class="fu">规模化→活人感→复利</div></div>
+  </div>
+
+  <div class="stages fade">
+    <div class="stage"><div class="sn">1</div><h4>人设一句话</h4><p>用模板定义"我是谁、提供什么价值、有什么特点"，群内提交审核。<br/><span style="color:var(--green)">完成奖励：100 元现金</span></p></div>
+    <div class="stage"><div class="sn">2</div><h4>主页装修</h4><p>头像、昵称、签名、背景图统一风格，"让观众 3 秒就懂你是谁"。</p></div>
+    <div class="stage"><div class="sn">3</div><h4>内容发布节奏</h4><p>日常随拍（每天 3-5 条）+ 中质量策划（2-3 天 1 条）+ 高质量精制（每周 1 条）。</p></div>
+    <div class="stage"><div class="sn">4</div><h4>人格化作品创作</h4><p>观点有立场 + 真人出镜有活人感 + 固定 BGM + 封面标题一致。<br/><span style="color:var(--green)">按作品数量给现金+流量奖励</span></p></div>
+    <div class="stage"><div class="sn">5</div><h4>长期坚持</h4><p>垂类聚焦→专业化→活人感进阶→内容资产沉淀。越坚持越值钱。</p></div>
+  </div>
+
+  <!-- The dual track -->
+  <h4 style="font-size:15px;font-weight:600;margin:32px 0 12px;" class="fade">第三步：人工审核把关 + 数据持续监控</h4>
+  <div class="grid-2 fade">
+    <div class="card">
+      <h3>🔍 作品审核标准</h3>
+      <p>每条提交作品人工审核：</p>
+      <p style="margin-top:8px;">✅ 必须：本人真人出镜 + 真人声音<br/>✅ 必须：有情感内容输出<br/>❌ 驳回：二创搬运（最多，~500 条）<br/>❌ 驳回：仅出镜无声音（~100 条）<br/>❌ 驳回：无意义随手拍（~50 条）</p>
+      <div class="val" style="color:var(--amber);">59.7%</div>
+      <p>审核通过率——标准在真正筛选，不是走形式</p>
+    </div>
+    <div class="card">
+      <h3>📊 运营执行流程</h3>
+      <p>6 阶段社群运营闭环：</p>
+      <p style="margin-top:8px;">① 外呼建联 → 邀请入群<br/>② 群内宣讲（10-15 分钟）<br/>③ 人设+主页修改 + 群内反馈<br/>④ 公开课培训（开营+作品分析）<br/>⑤ 榜单+奖励公示（每周）<br/>⑥ 企微私聊定向触达</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 结果 ═══ -->
+<section class="sec" id="result">
+  <div class="sec-head fade">
+    <span class="num">3</span>
+    <h2>结果：做到了什么效果</h2>
+    <p class="desc">在情感品类完成验证，数据来自 562 人圈选、119 人完成的首期实验</p>
+  </div>
+
+  <!-- Key metrics -->
+  <div class="grid-4 fade">
+    <div class="card" style="text-align:center;">
+      <h3>2d4k 供给提升</h3>
+      <div class="val" style="color:var(--green)">+309%</div>
+      <p>转型作者 2d4k 作品日均供稿环比提升<br/><span class="data-note">未转型同期仅 +22.1%</span></p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>零到一转型成功</h3>
+      <div class="val" style="color:var(--amber)">88.4%</div>
+      <p>供给≥5条的 112 人中 99 人<br/>从二创/AI 转为真人出镜情感内容</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>内容质量分布</h3>
+      <div class="val" style="color:var(--p1)">53.6%</div>
+      <p>完成者中内容优质占比<br/>普通 36.6%，较差 9.8%</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>2d4k 转化率</h3>
+      <div class="val" style="color:var(--p1)">+9.1pp</div>
+      <p>5.8% → 14.8%<br/><span class="data-note">未转型同期仅 +2.3pp</span></p>
+    </div>
+  </div>
+
+  <!-- Before/After chart -->
+  <div class="grid-2 fade" style="margin-top:20px;">
+    <div class="chart-wrap">
+      <h4>转型前后关键指标对比</h4>
+      <div class="chart-box" id="chart-before-after"></div>
+    </div>
+    <div class="chart-wrap">
+      <h4>人群漏斗：562 → 198 → 119</h4>
+      <div class="chart-box" id="chart-funnel"></div>
+    </div>
+  </div>
+
+  <!-- Control comparison -->
+  <div class="story fade" style="margin-top:20px;">
+    <div class="label">● 对照验证：排除大盘波动</div>
+    <h3>同期未转型作者的表现远不如转型作者</h3>
+    <table class="tbl" style="margin-top:12px;">
+      <thead><tr>
+        <th>指标</th><th>转型组（119人）</th><th>对照组（未转型）</th><th>差异</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>正常作品供稿环比</td><td class="good">+59.9%</td><td>-9.7%</td><td class="good">69.6pp</td></tr>
+        <tr><td>2d4k 作品供稿环比</td><td class="good">+309.4%</td><td>+22.1%</td><td class="good">287.3pp</td></tr>
+        <tr><td>2d4k 转化率变化</td><td class="good">+9.1pp</td><td>+2.3pp</td><td class="good">6.8pp</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;color:var(--muted);font-size:13px;">
+      三项指标全部显著优于对照组，效果来自体系介入，不是自然增长。
+    </p>
+  </div>
+
+  <!-- Key insight -->
+  <div class="big-quote fade" style="margin-top:32px;">
+    <div class="pre">核心结论</div>
+    <div class="main">
+      我们用一套可操作的内容调优体系，<br/>
+      在情感品类验证了：<br/>
+      让无人格化作者变成人格化作者，<br/>
+      2d4k 有效供给提升 <span style="color:var(--green)">3 倍</span>，<br/>
+      零到一转型成功率达到 <span style="color:var(--amber)">88.4%</span>。
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 未来 ═══ -->
+<section class="sec" id="future">
+  <div class="sec-head fade">
+    <span class="num">4</span>
+    <h2>未来：接下来要做什么</h2>
+    <p class="desc">从单品类验证到全品类覆盖，从零到一转型到内部质量跃迁</p>
+  </div>
+
+  <!-- Roadmap -->
+  <div class="road fade">
+    <div class="rm done">
+      <span class="tag g">✅ 5月 已完成</span>
+      <h4 style="font-size:15px;">情感品类验证</h4>
+      <p style="font-size:13px;color:var(--muted);">562 人圈选、198 人参与、119 人完成。闯关手册和执行 SOP 已沉淀为可复用标准流程。</p>
+    </div>
+    <div class="rm now">
+      <span class="tag p">🚀 6月 进行中</span>
+      <h4 style="font-size:15px;">4 个 P0 品类扩量</h4>
+      <p style="font-size:13px;color:var(--muted);">戏曲、财经军事法律、教育、健康——按三维积分优先级排序，同步推进。</p>
+    </div>
+    <div class="rm next">
+      <span class="tag a">📋 Q3 规划</span>
+      <h4 style="font-size:15px;">全品类覆盖</h4>
+      <p style="font-size:13px;color:var(--muted);">覆盖所有高优品类。建立跨品类经验共享机制，形成"验证→沉淀→复制"的正循环。</p>
+    </div>
+    <div class="rm next">
+      <span class="tag a">📋 Q3 并行</span>
+      <h4 style="font-size:15px;">内部质量跃迁</h4>
+      <p style="font-size:13px;color:var(--muted);">12,960 普通人格化月活作者中，54.4% 的 2d4k 转化率低于均值——从"杂乱低质"到"垂直优质"。</p>
+    </div>
+  </div>
+
+  <!-- Scale chart -->
+  <div class="chart-wrap fade" style="margin-top:20px;">
+    <h4>品类覆盖路径</h4>
+    <div class="chart-box" id="chart-scale"></div>
+  </div>
+
+  <!-- Total addressable -->
+  <div class="grid-2 fade" style="margin-top:20px;">
+    <div class="card" style="text-align:center;">
+      <h3>横向：待转型作者总量</h3>
+      <div class="val" style="color:var(--p1);">1.9 万</div>
+      <p>泛知识 T4+ 非关注页强势作者<br/>目前仅覆盖了 119 人（0.6%）</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>纵向：可提升的已人格化作者</h3>
+      <div class="val" style="color:var(--amber);">7,056 人</div>
+      <p>普通人格化月活中 54.4% 有提升空间<br/>2d4k 转化率低于泛知识均值 25.6%</p>
+    </div>
+  </div>
+
+  <!-- Two strategies -->
+  <div class="grid-2 fade" style="margin-top:18px;">
+    <div class="card">
+      <h3 style="color:var(--p1);">→ 横向规模化</h3>
+      <p>把已验证的体系复制到更多品类。<br/>目标：让更多人完成"零到一"转型。<br/>天花板：<strong style="color:var(--p1);">1.9 万人</strong>。</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber);">→ 纵向深挖</h3>
+      <p>让已转型的作者内容质量更高。<br/>目标：2d4k 转化率和供给量双提升。<br/>天花板：<strong style="color:var(--amber);">7,056 人</strong>。</p>
+    </div>
+  </div>
+
+  <p class="fade" style="color:var(--muted);font-size:14px;margin-top:20px;text-align:center;">
+    两个方向最终汇合：让更多作者从"涨粉但无法变现"变成"粉丝愿意追着看、愿意花钱"。
+  </p>
+</section>
+
+<footer>人格化转型项目全景 · 数据来源：8份内部文档 · 2026年5月</footer>
+
+<script>
+// Scroll animations
+const obs = new IntersectionObserver((es) => { es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }); }, {threshold:.1});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+// Nav
+const secs = document.querySelectorAll('.sec,.hero');
+const links = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let cur = 'hero';
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  links.forEach(l => { l.classList.toggle('active', l.getAttribute('href')==='#'+cur); });
+});
+
+// Animate bars
+setTimeout(() => {
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    const w = bar.dataset.w;
+    bar.style.width = '0%';
+    setTimeout(() => bar.style.width = w+'%', 100);
+  });
+}, 400);
+
+// Chart 1: Before/After comparison
+(function(){
+  var c = echarts.init(document.getElementById('chart-before-after'));
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {trigger:'axis'},
+    legend: {data:['转型前','转型后'],textStyle:{color:'#8888aa'},top:0},
+    grid: {left:'3%',right:'4%',bottom:'3%',containLabel:true},
+    xAxis: {type:'category',data:['正常作品供稿\n(篇/人/天)','2d4k作品供稿\n(篇/人/天)','2d4k转化率\n(%)'],axisLabel:{color:'#8888aa',fontSize:11},axisLine:{lineStyle:{color:'#25254a'}}},
+    yAxis: {type:'value',axisLabel:{color:'#8888aa'},splitLine:{lineStyle:{color:'#25254a'}}},
+    series:[
+      {name:'转型前',type:'bar',data:[2.2,0.14,5.8],itemStyle:{color:'#555577'},barWidth:'28%'},
+      {name:'转型后',type:'bar',data:[3.6,0.54,14.8],itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#34d399'},{offset:1,color:'#059669'}])},barWidth:'28%'}
+    ]
+  });
+})();
+
+// Chart 2: Funnel
+(function(){
+  var c = echarts.init(document.getElementById('chart-funnel'));
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {trigger:'item',formatter:'{b}: {c}人'},
+    series:[{type:'funnel',left:'10%',top:10,bottom:10,width:'80%',sort:'descending',gap:6,
+      label:{show:true,position:'inside',formatter:'{b}\n{c}人',fontSize:13,color:'#fff'},
+      data:[
+        {value:562,name:'圈选作者',itemStyle:{color:'#6366f1'}},
+        {value:198,name:'参与任务',itemStyle:{color:'#818cf8'}},
+        {value:119,name:'完成转型',itemStyle:{color:'#34d399'}}
+      ]
+    }]
+  });
+})();
+
+// Chart 3: Scale roadmap
+(function(){
+  var c = echarts.init(document.getElementById('chart-scale'));
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {trigger:'axis'},
+    grid: {left:'3%',right:'4%',bottom:'3%',containLabel:true},
+    xAxis: {type:'category',data:['5月\n(情感)','6月\n(+4个P0)','7月','8月','Q3\n(全品类)'],axisLabel:{color:'#8888aa',fontSize:11},axisLine:{lineStyle:{color:'#25254a'}}},
+    yAxis: {type:'value',name:'覆盖品类数',nameTextStyle:{color:'#8888aa'},axisLabel:{color:'#8888aa'},splitLine:{lineStyle:{color:'#25254a'}}},
+    series:[{
+      type:'line',data:[1,5,8,12,20],smooth:true,
+      lineStyle:{width:3,color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#6366f1'},{offset:1,color:'#34d399'}])},
+      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(99,102,241,.25)'},{offset:1,color:'rgba(52,211,153,.03)'}])},
+      itemStyle:{color:'#6366f1',borderWidth:2,borderColor:'#fff'},symbol:'circle',symbolSize:8
+    }]
+  });
+})();
+
+window.addEventListener('resize', () => {
+  ['chart-before-after','chart-funnel','chart-scale'].forEach(id => {
+    var inst = echarts.getInstanceByDom(document.getElementById(id));
+    if(inst) inst.resize();
+  });
+});
+</script>
+</body>
+</html>

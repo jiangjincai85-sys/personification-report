@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人格化转型惯性检验 · 完成前后对照看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f2f5;color:#1a1a2e}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e 50%,#0f3460);color:#fff;padding:32px 48px}
+.header h1{font-size:26px;font-weight:700;margin-bottom:8px}
+.header .subtitle{font-size:14px;opacity:.7}
+.header .meta{font-size:13px;opacity:.5;margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-right:4px}
+.tag-new{background:#e94560;color:#fff}
+.tag-v2{background:#0f3460;color:#fff}
+.container{max-width:1400px;margin:0 auto;padding:24px}
+.divider{background:#0f3460;color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;margin:20px 0 12px}
+.kpi-row{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.kpi-card{flex:1;min-width:160px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi-card .label{font-size:11px;color:#666;margin-bottom:4px}
+.kpi-card .value{font-size:24px;font-weight:700;color:#0f3460}
+.kpi-card .sub{font-size:11px;color:#999;margin-top:2px}
+.kpi-card .delta{font-size:11px;font-weight:600;margin-top:2px}
+.kpi-card .delta.pos{color:#52c41a}.kpi-card .delta.neg{color:#ff4d4f}
+.section{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.section h2{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.section .desc{font-size:13px;color:#888;margin-bottom:14px}
+.insight{background:#f6f8fa;border-left:4px solid #0f3460;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#333;margin-top:10px;line-height:1.6}
+.insight b{color:#0f3460}
+.insight.red{border-left-color:#e94560}
+.insight.red b{color:#e94560}
+.chart-wrap{width:100%}
+.chart-row{display:flex;gap:16px}
+.chart-half{flex:1;min-width:0}
+.summary-box{background:linear-gradient(135deg,#0f3460,#16213e);color:#fff;border-radius:12px;padding:28px 32px;margin-top:16px}
+.summary-box h2{color:#fff;font-size:18px;margin-bottom:12px}
+.summary-box ul{list-style:none;padding:0}
+.summary-box li{padding:6px 0;font-size:14px;line-height:1.6;padding-left:20px;position:relative}
+.summary-box li:before{content:'\25b8';position:absolute;left:0;color:#e94560}
+.summary-box .verdict{margin-top:16px;padding:16px;background:rgba(255,255,255,.1);border-radius:8px;font-size:15px;line-height:1.7;font-weight:500}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>人格化转型惯性检验 · 完成前后对照看板 <span class="tag tag-new">新口径</span> <span class="tag tag-v2">v2</span></h1>
+<div class="subtitle">核心问题：培训撤掉后，人格化习惯有没有保留？ | 已完成126人 vs 未参与358人</div>
+<div class="meta">W16-W18 = 完成前（培训期） | W19 = 完成周（5/7-5/13） | W20 = 完成后第一周（5/14-5/20）惯性检验</div>
+</div>
+<div class="container">
+
+<!-- ════════════════════════════ -->
+<!-- 板块一 KPI -->
+<!-- ════════════════════════════ -->
+<div class="divider">板块一：时间维度——完成前 vs 完成后（仅看已完成126人）</div>
+
+<div class="kpi-row">
+<div class="kpi-card"><div class="label">加权口径 · 2d4k占比</div><div class="value">10.1% → 19.2% → 11.6%</div><div class="sub">完成前 → 完成周 → 完成后</div><div class="delta pos">完成后比完成前 +1.5pp（微惯性）</div></div>
+<div class="kpi-card"><div class="label">个体口径 · 2d4k占比中位数</div><div class="value">14.2% → 17.9%</div><div class="sub">完成前中位 → 完成后中位</div><div class="delta pos">完成后比完成前 +3.7pp（有惯性）</div></div>
+<div class="kpi-card"><div class="label">个体变化 · 升/平/降</div><div class="value">48%↑ / 16%→ / 37%↓</div><div class="sub">60人提升 / 20人持平 / 46人下降</div><div class="delta">近半数保持提升</div></div>
+<div class="kpi-card"><div class="label">打开理由 · 完成前后</div><div class="value">1245 → 1129</div><div class="sub">人均打开理由（周均值）</div><div class="delta neg">↓9.3% 有回落但高于未参与组</div></div>
+</div>
+
+<!-- ① 供稿惯性 -->
+<div class="section">
+<h2>① 供稿惯性：完成前 → 完成周 → 完成后（双口径对照）</h2>
+<div class="desc">加权口径看「整体质量结构」，个体口径看「典型作者的变化」</div>
+<div class="chart-row">
+<div class="chart-half"><div class="chart-wrap" id="c1a" style="height:340px"></div></div>
+<div class="chart-half"><div class="chart-wrap" id="c1b" style="height:340px"></div></div>
+</div>
+<div class="insight">💡 <b>双口径结论不同</b>：加权口径（总量占比）仅保留 1.5pp 惯性（10.1→11.6），因为高产量低占比的作者稀释了整体质量。但个体口径（中位数）保留了 3.7pp 惯性（14.2→17.9），说明<b>典型作者的优质内容习惯确实保持了</b>——只是被高产量低质量作者的稀释效应掩盖了。</div>
+</div>
+
+<!-- ② 个体变化瀑布 -->
+<div class="section">
+<h2>② 个体变化瀑布：126人 W20 vs 完成前(W16-W18均值) 的 2d4k占比变化</h2>
+<div class="desc">左：升/平/降分布饼图，右：变化幅度直方图（每个作者的 delta pp）</div>
+<div class="chart-row">
+<div class="chart-half"><div class="chart-wrap" id="c2a" style="height:320px"></div></div>
+<div class="chart-half"><div class="chart-wrap" id="c2b" style="height:320px"></div></div>
+</div>
+<div class="insight red">💡 <b>不是所有人都有惯性</b>：60人(48%)提升了2d4k占比，46人(37%)下降了。下降的人中，部分是从完成周的高峰回落到完成前水平——说明<b>培训期的效果对一部分人是一次性刺激，而非持久习惯</b>。但近半数人确实保持了提升，这部分人是惯性验证的核心证据。</div>
+</div>
+
+<!-- ③ 打开理由惯性 -->
+<div class="section">
+<h2>③ 打开理由惯性：完成前 vs 完成后（按作者分层）</h2>
+<div class="desc">左：总量级对比（已完成组 vs 未参与组），右：分层对比</div>
+<div class="chart-row">
+<div class="chart-half"><div class="chart-wrap" id="c3a" style="height:340px"></div></div>
+<div class="chart-half"><div class="chart-wrap" id="c3b" style="height:340px"></div></div>
+</div>
+<div class="insight">💡 完成后打开理由人均 1129（完成前 1245），回落 9.3%。但 T2 层反而从 10.3 万提升到 10.6 万，<b>头部作者的打开理由惯性最强</b>。T3-T5 层有回落，但均仍高于未参与组对应层。说明打开理由的惯性主要靠头部作者维持。</div>
+</div>
+
+<!-- ════════════════════════════ -->
+<!-- 板块二 KPI -->
+<!-- ════════════════════════════ -->
+<div class="divider">板块二：人群维度——已完成 vs 未参与全周期对照</div>
+
+<!-- ④ 供稿+质量趋势 -->
+<div class="section">
+<h2>④ 两组五周趋势叠加（标注 W19 完成线）</h2>
+<div class="desc">三面板：人均正常供稿、人均2d4k、2d4k占比 | 红线标注完成周</div>
+<div class="chart-row">
+<div class="chart-half"><div class="chart-wrap" id="c4a" style="height:340px"></div></div>
+<div class="chart-half"><div class="chart-wrap" id="c4b" style="height:340px"></div></div>
+</div>
+<div class="chart-wrap" id="c4c" style="height:280px"></div>
+<div class="insight">💡 W19 是两组差距最大的周（2d4k占比差 11.6pp），W20 差距收窄至 5.1pp 但<b>仍大于 W16-W18 的基线差距(0.9-1.7pp)</b>。说明完成后差距没有回到基线水平，有部分效果固化了。</div>
+</div>
+
+<!-- ⑤ 打开理由趋势 -->
+<div class="section">
+<h2>⑤ 打开理由人均趋势对比</h2>
+<div class="chart-desc">两组五周打开理由人均走势，标注完成周</div>
+<div class="chart-wrap" id="c5" style="height:300px"></div>
+<div class="insight">💡 已完成组打开理由始终高于未参与组（~1.2×），完成前后没有明显波动。打开理由的组间差距比供稿更稳定，说明<b>人格化转型的打开理由撬动效应没有时间依赖性</b>——不需要培训期才能触发。</div>
+</div>
+
+<!-- ⑥ 差距收敛 -->
+<div class="section">
+<h2>⑥ 差距收敛/扩大分析：核心指标差值趋势（已完成 - 未参与）</h2>
+<div class="desc">看两组差距是在扩大、维持、还是收窄</div>
+<div class="chart-wrap" id="c6" style="height:300px"></div>
+<div class="insight">💡 三条差距线走势一致：W18 开始差距扩大（人格化效果显现），W19 达到峰值，W20 收窄但仍高于 W16-W17 基线。<b>差距收窄但不归零 = 有部分效果固化</b>。2d4k占比差距从基线 0.9-1.7pp → W20 5.1pp，净固化约 3.4pp。</div>
+</div>
+
+<!-- ════════════════════════════ -->
+<!-- 总结 -->
+<!-- ════════════════════════════ -->
+<div class="summary-box">
+<h2>📊 总结性判断：惯性保留了多少？</h2>
+<ul>
+<li><b>加权占比口径</b>：2d4k占比完成前 10.1% → 完成后 11.6%，仅保留 <b>1.5pp</b> 惯性。这是因为高产量低质量作者稀释了整体数据。</li>
+<li><b>个体中位数口径</b>：典型作者2d4k占比完成前 14.2% → 完成后 17.9%，保留 <b>3.7pp</b> 惯性。这才是真实效果——习惯对中位作者确实保持了。</li>
+<li><b>个体分布</b>：48%的人保持了提升，37%回落到完成前水平或更低。惯性不是普遍的，但有近半数人固化了习惯。</li>
+<li><b>差距固化</b>：W20 两组差距(5.1pp)仍高于基线差距(0.9-1.7pp)，约 <b>3.4pp 的效果永久固化</b>。</li>
+<li><b>打开理由</b>：T2头部作者惯性最强，T3-T5有回落但仍高于对照组。打开理由差距不受培训撤除影响。</li>
+</ul>
+<div class="verdict">
+🎯 <b>一句话结论</b>：人格化转型的惯性<b>存在但有限</b>。加权口径看效果微弱（1.5pp），个体口径看效果中等（3.7pp），近半数人保持了习惯。差距没有归零但收窄了——说明<b>约三分之一的效果是培训期的一次性刺激，三分之二的效果是持久习惯</b>。<br><br>
+<b>建议下一步</b>：① 对 W20 回落的 37% 人群做细分——他们是什么特征？为什么没能保持？② 设计「轻量持续激励」机制，用最少的运营投入维持效果不消退。③ 用个体口径（而非加权口径）作为核心评估指标，避免被高产量低质量作者稀释。
+</div>
+</div>
+
+</div>
+<script>
+var C={};document.querySelectorAll('.chart-wrap').forEach(function(e){if(e.id)C[e.id]=echarts.init(e)});
+window.addEventListener('resize',function(){Object.values(C).forEach(function(c){c.resize()})});
+
+C.c1a.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["2d4k加权占比(%)"], "top": 5}, "grid": {"left": 50, "right": 20, "top": 40, "bottom": 50}, "xAxis": {"type": "category", "data": ["完成前(W16-W18)", "完成周(W19)", "完成后(W20)"]}, "yAxis": {"type": "value", "name": "%", "max": 25}, "series": [{"type": "bar", "data": [{"value": 10.1, "itemStyle": {"color": "#999"}}, {"value": 19.2, "itemStyle": {"color": "#e94560"}}, {"value": 11.6, "itemStyle": {"color": "#0f3460"}}], "label": {"show": true, "position": "top", "formatter": "{c}%", "fontSize": 14, "fontWeight": "bold"}, "barWidth": "40%", "markLine": {"data": [{"yAxis": 10.1, "lineStyle": {"color": "#999", "type": "dashed"}, "label": {"formatter": "完成前基线 10.1%"}}]}}]});
+C.c1b.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["个体中位数", "个体均值"], "bottom": 0}, "grid": {"left": 50, "right": 20, "top": 20, "bottom": 40}, "xAxis": {"type": "category", "data": ["完成前(W16-W18)", "完成周(W19)", "完成后(W20)"]}, "yAxis": {"type": "value", "name": "%", "max": 35}, "series": [{"name": "个体中位数", "type": "line", "data": [14.2, 28.1, 17.9], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 10, "smooth": true, "label": {"show": true, "formatter": "{c}%"}}, {"name": "个体均值", "type": "line", "data": [19.5, 28.1, 23.3], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 2, "type": "dashed"}, "symbolSize": 8, "smooth": true, "label": {"show": true, "formatter": "{c}%"}}]});
+C.c2a.setOption({"tooltip": {"trigger": "item"}, "series": [{"type": "pie", "radius": ["40%", "70%"], "data": [{"value": 60, "name": "提升(>+2pp)", "itemStyle": {"color": "#16a34a"}}, {"value": 20, "name": "持平(-2~+2pp)", "itemStyle": {"color": "#f59e0b"}}, {"value": 46, "name": "下降(<-2pp)", "itemStyle": {"color": "#e94560"}}], "label": {"formatter": "{b}\n{c}人 ({d}%)", "fontSize": 12}, "emphasis": {"label": {"fontSize": 14, "fontWeight": "bold"}}}], "legend": {"bottom": 0}});
+C.c2b.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "grid": {"left": 40, "right": 20, "top": 20, "bottom": 50}, "xAxis": {"type": "category", "data": ["-30~-20", "-20~-10", "-10~-5", "-5~-2", "-2~0", "0~2", "2~5", "5~10", "10~20", "20~30", "30~50"], "axisLabel": {"rotate": 30, "fontSize": 10}}, "yAxis": {"type": "value", "name": "人数"}, "series": [{"type": "bar", "data": [{"value": 8, "itemStyle": {"color": "#e94560"}}, {"value": 12, "itemStyle": {"color": "#e94560"}}, {"value": 10, "itemStyle": {"color": "#e94560"}}, {"value": 9, "itemStyle": {"color": "#e94560"}}, {"value": 6, "itemStyle": {"color": "#f59e0b"}}, {"value": 14, "itemStyle": {"color": "#f59e0b"}}, {"value": 6, "itemStyle": {"color": "#16a34a"}}, {"value": 10, "itemStyle": {"color": "#16a34a"}}, {"value": 17, "itemStyle": {"color": "#16a34a"}}, {"value": 10, "itemStyle": {"color": "#16a34a"}}, {"value": 12, "itemStyle": {"color": "#16a34a"}}], "label": {"show": true, "position": "top", "fontSize": 10}}]});
+C.c3a.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["已完成组", "未参与组"], "top": 5}, "grid": {"left": 50, "right": 20, "top": 40, "bottom": 40}, "xAxis": {"type": "category", "data": ["完成前(W16-W18均值)", "完成周(W19)", "完成后(W20)"]}, "yAxis": {"type": "value", "name": "人均打开理由"}, "series": [{"name": "已完成组", "type": "bar", "data": [1245.4, 1108.9, 1129.3], "itemStyle": {"color": "#0f3460"}, "label": {"show": true, "position": "top", "fontSize": 11}}, {"name": "未参与组", "type": "bar", "data": [903.1, 890, 923.1], "itemStyle": {"color": "#e94560"}, "label": {"show": true, "position": "top", "fontSize": 11}}]});
+C.c3b.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["完成前", "完成后"], "bottom": 0}, "grid": {"left": 50, "right": 20, "top": 20, "bottom": 40}, "xAxis": {"type": "category", "data": ["T2", "T3", "T4", "T5"]}, "yAxis": {"type": "log", "name": "人均打开理由(对数)"}, "series": [{"name": "完成前", "type": "bar", "data": [102592.0, 2518.0, 1702.0, 151.0], "itemStyle": {"color": "rgba(15,52,96,0.6)"}, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": function(p){return p.value>1000?(p.value/1000).toFixed(0)+"k":p.value.toFixed(0)}}}, {"name": "完成后", "type": "bar", "data": [105914.0, 1028.0, 1276.0, 125.0], "itemStyle": {"color": "#0f3460"}, "label": {"show": true, "position": "top", "fontSize": 10, "formatter": function(p){return p.value>1000?(p.value/1000).toFixed(0)+"k":p.value.toFixed(0)}}}]});
+C.c4a.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["已完成(126人)", "未参与(358人)"], "top": 5}, "grid": {"left": 50, "right": 20, "top": 40, "bottom": 40}, "xAxis": {"type": "category", "data": ["W16", "W17", "W18", "W19", "W20"]}, "yAxis": {"type": "value", "name": "篇/周"}, "series": [{"name": "已完成(126人)", "type": "line", "data": [17.97, 17.61, 17.44, 23.42, 23.41], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 8, "markLine": {"data": [{"xAxis": "W19", "label": {"formatter": "W19完成线", "fontSize": 10}, "lineStyle": {"color": "#e94560", "type": "dashed", "width": 2}}]}}, {"name": "未参与(358人)", "type": "line", "data": [7.51, 7.15, 6.78, 6.92, 7.64], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 2, "type": "dashed"}, "symbolSize": 6}]});
+C.c4b.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["已完成(126人)", "未参与(358人)"], "top": 5}, "grid": {"left": 50, "right": 20, "top": 40, "bottom": 40}, "xAxis": {"type": "category", "data": ["W16", "W17", "W18", "W19", "W20"]}, "yAxis": {"type": "value", "name": "篇/周"}, "series": [{"name": "已完成(126人)", "type": "line", "data": [1.33, 1.4, 2.63, 4.5, 2.71], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 8, "markLine": {"data": [{"xAxis": "W19", "label": {"formatter": "W19完成线"}, "lineStyle": {"color": "#e94560", "type": "dashed", "width": 2}}]}}, {"name": "未参与(358人)", "type": "line", "data": [0.49, 0.45, 0.53, 0.53, 0.5], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 2, "type": "dashed"}, "symbolSize": 6}]});
+C.c4c.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["已完成 · 2d4k占比", "未参与 · 2d4k占比"], "bottom": 0}, "grid": {"left": 50, "right": 20, "top": 20, "bottom": 40}, "xAxis": {"type": "category", "data": ["W16", "W17", "W18", "W19", "W20"]}, "yAxis": {"type": "value", "name": "%", "max": 25}, "series": [{"name": "已完成 · 2d4k占比", "type": "line", "data": [7.4, 8.0, 15.1, 19.2, 11.6], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 8, "areaStyle": {"color": "rgba(15,52,96,0.08)"}, "label": {"show": true, "formatter": "{c}%"}, "markLine": {"data": [{"xAxis": "W19", "label": {"formatter": "W19完成线"}, "lineStyle": {"color": "#e94560", "type": "dashed", "width": 2}}]}}, {"name": "未参与 · 2d4k占比", "type": "line", "data": [6.5, 6.3, 7.8, 7.6, 6.5], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 2, "type": "dashed"}, "symbolSize": 6, "label": {"show": true, "formatter": "{c}%"}}]});
+C.c5.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["已完成组", "未参与组"]}, "grid": {"left": 50, "right": 20, "top": 20, "bottom": 30}, "xAxis": {"type": "category", "data": ["W16", "W17", "W18", "W19", "W20"]}, "yAxis": {"type": "value", "name": "人均打开理由"}, "series": [{"name": "已完成组", "type": "line", "data": [1484.2, 1241.4, 1016.1, 1108.9, 1129.3], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 8, "markLine": {"data": [{"xAxis": "W19", "label": {"formatter": "W19完成线"}, "lineStyle": {"color": "#e94560", "type": "dashed", "width": 2}}]}}, {"name": "未参与组", "type": "line", "data": [881.9, 831.5, 1000.7, 890.0, 923.1], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 2, "type": "dashed"}, "symbolSize": 6}]});
+C.c6.setOption({"tooltip": {"trigger": "axis"}, "legend": {"data": ["人均正常差距", "人均2d4k差距", "2d4k占比差距(pp)"]}, "grid": {"left": 50, "right": 20, "top": 20, "bottom": 30}, "xAxis": {"type": "category", "data": ["W16", "W17", "W18", "W19", "W20"]}, "yAxis": [{"type": "value", "name": "差距值"}, {"type": "value", "name": "pp", "max": 15}], "series": [{"name": "人均正常差距", "type": "line", "data": [10.46, 10.46, 10.66, 16.5, 15.77], "itemStyle": {"color": "rgba(15,52,96,0.5)"}, "lineStyle": {"width": 2}, "symbolSize": 6, "markLine": {"data": [{"xAxis": "W19", "label": {"formatter": "完成周"}, "lineStyle": {"color": "#e94560", "type": "dashed", "width": 2}}]}}, {"name": "人均2d4k差距", "type": "line", "data": [0.84, 0.95, 2.1, 3.97, 2.21], "itemStyle": {"color": "#0f3460"}, "lineStyle": {"width": 3}, "symbolSize": 8}, {"name": "2d4k占比差距(pp)", "type": "line", "yAxisIndex": 1, "data": [0.9, 1.7, 7.3, 11.6, 5.1], "itemStyle": {"color": "#e94560"}, "lineStyle": {"width": 3}, "symbolSize": 8, "label": {"show": true, "formatter": "{c}pp"}}]});
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泛知识人格化项目</title>
+<style>
+  :root {
+    --bg: #0b0b1a; --surface: #13132b; --border: #25254a;
+    --text: #e4e4ef; --muted: #8888aa; --dim: #555577;
+    --accent: #818cf8; --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --grad-accent: linear-gradient(135deg, #6366f1, #a78bfa);
+    --grad-green: linear-gradient(135deg, #059669, #34d399);
+    --grad-amber: linear-gradient(135deg, #d97706, #fbbf24);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    padding: 40px 20px; max-width: 960px; margin: 0 auto;
+  }
+
+  h1 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+  h1 em { font-style: normal; background: var(--grad-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { font-size: 16px; color: var(--muted); margin-bottom: 32px; }
+
+  h2 { font-size: 22px; font-weight: 700; margin: 48px 0 20px; display: flex; align-items: center; gap: 10px; }
+  h2 .tag { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  h3 { font-size: 17px; font-weight: 600; margin: 28px 0 12px; }
+
+  .hero-bar {
+    background: linear-gradient(135deg, rgba(99,102,241,.12), rgba(168,85,247,.08));
+    border: 1px solid rgba(99,102,241,.3); border-radius: 16px;
+    padding: 28px 32px; margin-bottom: 40px;
+  }
+  .hero-bar .hero-label { font-size: 12px; color: var(--accent); letter-spacing: 2px; font-weight: 600; margin-bottom: 10px; }
+  .hero-bar .hero-statement { font-size: 20px; font-weight: 700; line-height: 1.5; }
+  .hero-bar .hero-fact { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  .point-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 24px; margin-bottom: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .point-card.green { border-left-color: var(--green); }
+  .point-card.amber { border-left-color: var(--amber); }
+  .point-card.red { border-left-color: var(--red); }
+  .point-card .point-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .point-card .point-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .point-card .point-body strong { color: var(--text); }
+
+  .problem-box {
+    background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.25); border-radius: 12px;
+    padding: 18px 22px; margin: 16px 0;
+  }
+  .problem-box .problem-title {
+    font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .problem-box p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── 截图样式 ── */
+  .img-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0;
+  }
+  .img-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; text-align: center;
+  }
+  .img-wrap img {
+    max-width: 100%; border-radius: 10px; display: block; margin: 0 auto;
+  }
+  .img-wrap .img-label {
+    font-size: 12px; color: var(--dim); letter-spacing: 1px; font-weight: 600;
+    margin-bottom: 10px; text-align: left;
+  }
+  .img-wrap .img-links { margin-top: 10px; text-align: left; }
+  .img-wrap .img-link {
+    display: inline-block; padding: 6px 14px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; text-decoration: none;
+    border: 1px solid rgba(129,140,248,.3); color: var(--accent);
+  }
+
+  .img-single {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin: 16px 0;
+  }
+  .img-single .img-label {
+    font-size: 12px; color: var(--dim); letter-spacing: 1px; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .img-single img {
+    max-width: 100%; border-radius: 10px; display: block; margin: 0 auto;
+  }
+
+  .data-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; }
+  .data-table th {
+    background: rgba(99,102,241,.08); padding: 12px 16px;
+    font-size: 13px; font-weight: 600; color: var(--accent); text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 16px; font-size: 14px; color: var(--muted);
+    border-bottom: 1px solid rgba(37,37,74,.4);
+  }
+  .data-table .num { font-weight: 700; color: var(--text); font-size: 15px; }
+  .data-table .good { color: var(--green); font-weight: 700; }
+  .data-table .bad { color: var(--red); }
+  .data-table .warn { color: var(--amber); font-weight: 700; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+  .kpi-cell {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 16px; text-align: center;
+  }
+  .kpi-cell .kpi-num { font-size: 32px; font-weight: 800; }
+  .kpi-cell .kpi-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .kpi-cell .kpi-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+  .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+  .benefit-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 18px; text-align: center;
+  }
+  .benefit-card .benefit-icon { font-size: 28px; margin-bottom: 10px; }
+  .benefit-card .benefit-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .benefit-card .benefit-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .flow-line {
+    display: flex; align-items: flex-start; gap: 0; flex-wrap: wrap;
+    justify-content: center; margin: 20px 0;
+  }
+  .flow-node {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 14px; text-align: center; width: 140px; position: relative;
+  }
+  .flow-node .flow-num {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px; background: var(--grad-accent); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .flow-node .flow-title { font-size: 13px; font-weight: 600; }
+  .flow-node .flow-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; padding: 20px 8px; font-size: 20px; color: var(--accent); }
+
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+  .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .link-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; text-decoration: none;
+    border: 1px solid;
+  }
+  .link-pill.polaris { background: rgba(99,102,241,.08); color: var(--accent); border-color: rgba(99,102,241,.3); }
+  .link-pill.admin { background: rgba(52,211,153,.08); color: var(--green); border-color: rgba(52,211,153,.3); }
+  .link-pill.docs { background: rgba(192,132,252,.08); color: #c084fc; border-color: rgba(192,132,252,.3); }
+
+  .case-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; margin: 20px 0;
+  }
+  .case-block .case-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .case-block .case-meta strong { color: var(--text); }
+  .case-block .case-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+
+  @media (max-width: 768px) {
+    .img-row, .kpi-row, .benefit-grid { grid-template-columns: 1fr; }
+    .flow-line { flex-direction: column; align-items: center; gap: 8px; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>泛知识<em>人格化</em>项目</h1>
+<p class="subtitle">社群团队 × 泛知识业务 · 共建实验</p>
+
+<!-- ═══ 核心命题 ═══ -->
+<div class="hero-bar">
+  <div class="hero-label">核心命题</div>
+  <div class="hero-statement">
+    让观众记住"这个人"，而不是"这条内容"。<br/>
+    泛知识 68.7% 的作者是非人格化——这是巨大的扩量空间。
+  </div>
+  <div class="hero-fact">当前阶段：情感品类可行性验证已完成（119人转型，发布后48小时内播放量达4000次的作品数量提升+309%），持续性保障是下一步核心命题。</div>
+</div>
+
+<!-- ═══ 一、什么是人格化 ═══ -->
+<h2><span class="tag" style="background:rgba(129,140,248,.1);color:var(--accent);">01</span> 什么是人格化</h2>
+
+<div class="point-card">
+  <div class="point-title" style="color:var(--accent);">📌 定义</div>
+  <div class="point-body">
+    人格化 = <strong>让观众记住"这个人"，而不是"这条内容"</strong>。<br/>
+    真正有人格化的作者，无论说啥、做啥，观众都愿意看，卖啥都愿意买单——链接是<strong>作者的人格魅力和信任羁绊</strong>。
+  </div>
+</div>
+
+<!-- 朱珠暖心转型前后截图 -->
+<div class="img-row">
+  <div class="img-wrap">
+    <div class="img-label">📷 朱珠暖心 · 转型前</div>
+    <img src="screenshots/01-zhuzhu-before.png" alt="朱珠暖心转型前" loading="lazy">
+    <div class="img-links">
+      <a href="https://admin.p.adm-corp.kuaishou.com/frontend/archives/index.html#/archives/video/home?photoId=187286865937" target="_blank" class="img-link">查看视频 →</a>
+    </div>
+  </div>
+  <div class="img-wrap">
+    <div class="img-label">📷 朱珠暖心 · 转型后</div>
+    <img src="screenshots/01-zhuzhu-after.png" alt="朱珠暖心转型后" loading="lazy">
+    <div class="img-links">
+      <a href="https://admin.p.adm-corp.kuaishou.com/frontend/archives/index.html#/archives/video/home?photoId=188438589324" target="_blank" class="img-link">查看视频 →</a>
+    </div>
+  </div>
+</div>
+
+<h3>三级分类</h3>
+<table class="data-table">
+  <thead><tr><th>级别</th><th>判定标准</th><th>核心特征</th></tr></thead>
+  <tbody>
+    <tr><td><span class="bad">❌ 非人格化</span></td><td>近20条作品中无人格化主体</td><td>二创搬运、AI生成、纯文案配音、杂乱随手拍</td></tr>
+    <tr><td><span class="warn">△ 普通人格化</span></td><td>近20条作品中≥16条有真人出镜+真人声音</td><td>有真人，但内容可能杂乱、不垂直</td></tr>
+    <tr><td><span class="good">✅ 优质人格化</span></td><td>有鲜明的人设形象 + 能满足某种用户需求</td><td>观众会主动追更、愿意付费</td></tr>
+  </tbody>
+</table>
+
+<div class="problem-box">
+  <div class="problem-title">⚠️ 当前问题：非人格化占比过高</div>
+  <p>泛知识有约 <strong style="color:var(--text);">3.3万人</strong> 属于非人格化（占比 68.7%），这些人产出的内容可替代性强、粉丝不认人、变现能力弱——是平台内容供给侧的结构性短板。</p>
+</div>
+
+<h3>大盘规模</h3>
+<div class="kpi-row">
+  <div class="kpi-cell"><div class="kpi-num" style="color:var(--green);">1.5 万</div><div class="kpi-label">有人格化作者</div><div class="kpi-sub">占比 31.3%</div></div>
+  <div class="kpi-cell"><div class="kpi-num" style="color:var(--red);">~3.3 万</div><div class="kpi-label">无人格化作者</div><div class="kpi-sub">占比 ~68.7%</div></div>
+  <div class="kpi-cell"><div class="kpi-num" style="color:var(--amber);">68.7%</div><div class="kpi-label">非人格化率</div><div class="kpi-sub">扩量空间巨大</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ 二、为什么要做 ═══ -->
+<h2><span class="tag" style="background:rgba(52,211,153,.1);color:var(--green);">02</span> 为什么要做人格化</h2>
+
+<div class="benefit-grid">
+  <div class="benefit-card">
+    <div class="benefit-icon">👤</div>
+    <div class="benefit-title">对作者</div>
+    <div class="benefit-desc">作品更优质，容易出爆款<br/>提升收入能力</div>
+  </div>
+  <div class="benefit-card">
+    <div class="benefit-icon">🏢</div>
+    <div class="benefit-title">对公司</div>
+    <div class="benefit-desc">提升内容优质生态<br/>体现在发布后48小时内播放量达4000次的作品占比提升</div>
+  </div>
+  <div class="benefit-card">
+    <div class="benefit-icon">📋</div>
+    <div class="benefit-title">对社群</div>
+    <div class="benefit-desc">沉淀内容调优 SOP<br/>形成可复用体系</div>
+  </div>
+</div>
+
+<h3>数据验证：人格化作者明显优于大盘</h3>
+<table class="data-table">
+  <thead><tr><th>维度</th><th>人格化作者</th><th>非人格化作者</th><th>结论</th></tr></thead>
+  <tbody>
+    <tr><td>发布后48小时内播放量达4000次的作品转化率</td><td class="good">明显优于大盘</td><td class="bad">低于大盘</td><td><strong style="color:var(--green);">人格化出优质内容效率更高</strong></td></tr>
+    <tr><td>发布后48小时内播放量达5万的作品转化率（爆款标准）</td><td class="good">明显优于大盘</td><td class="bad">低于大盘</td><td><strong style="color:var(--green);">人格化更容易出爆款</strong></td></tr>
+    <tr><td>关注页占比</td><td class="good">≥70%（强势）</td><td class="bad">&lt;&lt;30%（弱势）</td><td><strong style="color:var(--green);">人格化粉丝粘性显著更强</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="point-card green">
+  <div class="point-title" style="color:var(--green);">✅ 核心观点</div>
+  <div class="point-body">
+    人格化不是"拍得更好看"，是<strong>建立作者与观众之间的信任关系</strong>。<br/>
+    信任关系的直接体现：关注页占比 ≥70% vs &lt;&lt;30%——粉丝追的是人，不是内容。
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ 三、项目规划 ═══ -->
+<h2><span class="tag" style="background:rgba(251,191,36,.1);color:var(--amber);">03</span> 项目规划</h2>
+
+<div class="point-card amber">
+  <div class="point-title" style="color:var(--amber);">🎯 整体策略</div>
+  <div class="point-body">
+    <strong>先验证 → 再复制 → 再拓展</strong>。<br/>
+    以情感品类为切入点，验证人格化转型的有效性；验证通过后，向泛知识全品类复制；最终形成可服务任何内容供给侧需求的通用体系。
+  </div>
+</div>
+
+<!-- 项目后续规划截图 -->
+<div class="img-single">
+  <div class="img-label">📷 项目后续规划</div>
+  <img src="screenshots/02-plan.png" alt="项目后续规划" loading="lazy">
+</div>
+
+<h3>三阶段路径</h3>
+<div class="flow-line">
+  <div class="flow-node" style="border-color:var(--amber);">
+    <div class="flow-num">1</div>
+    <div class="flow-title" style="color:var(--amber);">🔄 干成情感</div>
+    <div class="flow-desc">以情感品类验证<br/>可行性+效果</div>
+  </div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node">
+    <div class="flow-num">2</div>
+    <div class="flow-title">📋 干成泛知识</div>
+    <div class="flow-desc">戏曲·财经军事法律<br/>教育·健康等复制</div>
+  </div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node">
+    <div class="flow-num">3</div>
+    <div class="flow-title" style="color:var(--muted);">🎯 拓展更多业务</div>
+    <div class="flow-desc">体系可服务任何<br/>内容供给侧需求</div>
+  </div>
+</div>
+
+<div class="problem-box">
+  <div class="problem-title">⚠️ 当前核心问题：持续性</div>
+  <p>
+    情感品类验证已完成：119人完成转型，发布后48小时内播放量达4000次的作品数量峰值提升 <strong style="color:var(--text);">+309%</strong>。<br/>
+    <strong style="color:var(--text);">但干预结束后效果会自然衰减</strong>（W20 从 19.2% 回落至 11.6%）。<br/>
+    下一步不是"做更多"，而是<strong>"让效果持续、不自退"</strong>。
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ 四、我们做了什么 ═══ -->
+<h2><span class="tag" style="background:rgba(129,140,248,.1);color:var(--accent);">04</span> 我们做了什么</h2>
+
+<div class="point-card">
+  <div class="point-title" style="color:var(--accent);">📌 定位</div>
+  <div class="point-body">
+    这不是一个活动，这是一套<strong>可复用的执行体系</strong>。<br/>
+    业务方解决了"往哪走"（战略+标准），我们解决了"怎么走"（落地的执行体系）。
+  </div>
+</div>
+
+<h3>执行漏斗：562 → 119</h3>
+<table class="data-table">
+  <thead><tr><th>环节</th><th>人数</th><th>转化率</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>圈选作者</td><td class="num">562</td><td>—</td><td>基于非人格化标准筛选</td></tr>
+    <tr><td>入群</td><td class="num">281</td><td>50%</td><td>建联触达</td></tr>
+    <tr><td>参与任务</td><td class="num">198</td><td>64.1%</td><td>群内渗透</td></tr>
+    <tr><td style="color:var(--green);font-weight:700;">完成转型</td><td class="num" style="color:var(--green);">119</td><td style="color:var(--green);font-weight:700;">60.1%</td><td>达到人格化标准</td></tr>
+  </tbody>
+</table>
+
+<div class="problem-box">
+  <div class="problem-title">⚠️ 问题：漏斗损耗大</div>
+  <p>从圈选到完成，整体转化率仅 <strong style="color:var(--text);">21.2%</strong>（119/562）。<br/>入群率 50% 和参与率 64.1% 都有提升空间——关键是<strong>降低门槛、提高激励感知</strong>。</p>
+</div>
+
+<h3>五关闯关体系</h3>
+<div class="flow-line">
+  <div class="flow-node"><div class="flow-num">1</div><div class="flow-title">📝 人设一句话</div><div class="flow-desc">5分钟完成<br/>奖励100元</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="flow-num">2</div><div class="flow-title">🎨 主页装修</div><div class="flow-desc">头像·昵称·签名</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="flow-num">3</div><div class="flow-title">📅 发布节奏</div><div class="flow-desc">低·中·高三档</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="flow-num">4</div><div class="flow-title">🎬 人格化创作</div><div class="flow-desc">有立场·有活人感</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="flow-num">5</div><div class="flow-title">🚀 长期坚持</div><div class="flow-desc">垂类聚焦</div></div>
+</div>
+
+<div class="point-card green">
+  <div class="point-title" style="color:var(--green);">✅ 关键成果</div>
+  <div class="point-body">
+    第一关"人设一句话"仅需 5 分钟，<strong>114 人提交作业</strong>（超出预期）。<br/>
+    说明：门槛够低、路径够清晰时，作者参与度可以很高。
+  </div>
+</div>
+
+<h3>培训执行截图</h3>
+<div class="img-row">
+  <div class="img-wrap">
+    <div class="img-label">📷 0428 开营直播</div>
+    <img src="screenshots/04-live1.png" alt="0428开营直播" loading="lazy">
+  </div>
+  <div class="img-wrap">
+    <div class="img-label">📷 0507 公开课</div>
+    <img src="screenshots/04-live2.png" alt="0507公开课" loading="lazy">
+  </div>
+</div>
+
+<h3>跟进用户完成情况</h3>
+<div class="img-row">
+  <div class="img-wrap">
+    <div class="img-label">📷 群内引导参与 · 第1张</div>
+    <img src="screenshots/05-group1.png" alt="群内引导参与1" loading="lazy">
+  </div>
+  <div class="img-wrap">
+    <div class="img-label">📷 群内引导参与 · 第2张</div>
+    <img src="screenshots/05-group2.png" alt="群内引导参与2" loading="lazy">
+  </div>
+</div>
+<div class="img-row">
+  <div class="img-wrap">
+    <div class="img-label">📷 作者提交情况 · 第1张</div>
+    <img src="screenshots/06-submit1.png" alt="作者提交情况1" loading="lazy">
+  </div>
+  <div class="img-wrap">
+    <div class="img-label">📷 作者提交情况 · 第2张</div>
+    <img src="screenshots/06-submit2.png" alt="作者提交情况2" loading="lazy">
+  </div>
+</div>
+<div class="img-row">
+  <div class="img-wrap">
+    <div class="img-label">📷 统计审核情况 · 第1张</div>
+    <img src="screenshots/07-audit1.png" alt="统计审核情况1" loading="lazy">
+  </div>
+  <div class="img-wrap">
+    <div class="img-label">📷 统计审核情况 · 第2张</div>
+    <img src="screenshots/07-audit2.png" alt="统计审核情况2" loading="lazy">
+  </div>
+</div>
+
+<div class="img-single">
+  <div class="img-label">📷 改型后内容优质率提升</div>
+  <img src="screenshots/08-quality.png" alt="改型后内容优质率" loading="lazy">
+</div>
+
+<h3>审核与纠偏：体系在做质量，不是撒钱走形式</h3>
+<table class="data-table">
+  <thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>审核作品总数</td><td class="num">1,823 条</td><td>每条都认真审</td></tr>
+    <tr><td>审核通过率</td><td class="num">59.7%</td><td>标准在起作用</td></tr>
+    <tr><td>纠偏作者数</td><td class="num">20 人</td><td>部分转型，及时纠正</td></tr>
+  </tbody>
+</table>
+
+<div class="problem-box">
+  <div class="problem-title">⚠️ 审核发现的问题类型</div>
+  <p>
+    ① <strong>二创搬运</strong> ~500条（驳回最多，有"作弊"动机）<br/>
+    ② <strong>仅出镜无声音</strong> ~100条（投机取巧）<br/>
+    ③ <strong>封面割裂 + 眼神飘忽</strong>（引导截图做封面、用提词器）<br/>
+    ④ <strong>拿完奖励发老内容</strong>（私聊规划，不愿改则剔除）
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ 五、附录 ═══ -->
+<h2><span class="tag" style="background:rgba(192,132,252,.1);color:var(--accent);">05</span> 附录：转型案例</h2>
+
+<div class="case-block">
+  <div class="case-meta">
+    附录包含 <strong>5 位作者</strong> 的完整转型案例：朱珠暖心、三月情感疏导站、凌寒、YL.秦秒轩、情深。<br/>
+    每位案例包含：转型前后截图对比、代表视频链接、内容数据。
+  </div>
+  <div class="link-row" style="margin-top:14px;">
+    <a href="https://docs.corp.kuaishou.com/d/home/fcAAAC8eGvF1lzKRpHrP-UqCf" target="_blank" class="link-pill docs">📄 查看完整转型案例附录 →</a>
+  </div>
+</div>
+
+<!-- ═══ 相关文档链接 ═══ -->
+<div class="divider"></div>
+<h2><span class="tag" style="background:rgba(129,140,248,.1);color:var(--accent);">📎</span> 相关文档</h2>
+<div class="link-row">
+  <a href="https://docs.corp.kuaishou.com/d/home/fcAAh1pd3tqaog8BGzEsI80P1" target="_blank" class="link-pill docs">📄 人格化定义及标准</a>
+  <a href="https://docs.corp.kuaishou.com/d/home/fcAAWd19RRdajaKxLldgh2PaX" target="_blank" class="link-pill docs">📄 人格化转型计划-闯关手册</a>
+  <a href="https://docs.qq.com/doc/DWnpXR0JRVWZ6ZGR2" target="_blank" class="link-pill docs">📄 情感-短视频实战大全</a>
+</div>
+
+<!-- ═══ 底部总结 ═══ -->
+<div class="hero-bar" style="margin-top: 40px;">
+  <div class="hero-label">总结</div>
+  <div class="hero-statement" style="font-size: 18px;">
+    人格化转型 <strong style="color:var(--green);">方式已验证有效</strong>（发布后48小时内播放量达4000次的作品数量提升+309%），但 <strong style="color:var(--amber);">持续性仍是核心命题</strong>。<br/>
+    当前阶段：同品类深度运营，解决"干完就退"的问题。<br/>
+    长期目标：形成可复用体系，服务泛知识全品类乃至更多业务线。
+  </div>
+</div>
+
+<!-- ═══ 术语注释 ═══ -->
+<div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-top:32px;">
+  <div style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:12px;">📎 文中术语说明（内部指标）</div>
+  <div style="font-size:12px; color:var(--dim); line-height:1.8;">
+    <strong style="color:var(--text);">2d4k</strong>：发布作品后48小时内，在单列模式下播放量达到4000次的作品数量<br/>
+    <strong style="color:var(--text);">2d5w</strong>：发布作品后48小时内，在单列模式下播放量达到50000次的作品数量（即"爆款"标准）
+  </div>
+</div>
+
+<p style="text-align:center;color:var(--dim);font-size:12px;margin-top:40px;">
+  社群团队 × 泛知识业务 · 共建实验 · 2026年5月
+</p>
+
+</body>
+</html>

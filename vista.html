@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人格化转型 · VISTA 一屏看板</title>
+<style>
+  :root {
+    --bg: #0b0b1a; --card: #13132b; --border: #25254a;
+    --text: #e4e4ef; --muted: #8888aa; --dim: #555577;
+    --p1: #818cf8; --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --grad1: linear-gradient(135deg, #6366f1, #a78bfa);
+    --grad-green: linear-gradient(135deg, #059669, #34d399);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .board {
+    width: 100%; max-width: 1240px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* ── V: 视觉钩子 ── */
+  .vista-v {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .vista-v .title-block h1 {
+    font-size: 38px; font-weight: 800; letter-spacing: -0.5px;
+  }
+  .vista-v .title-block h1 em {
+    font-style: normal; background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .vista-v .title-block .one-liner {
+    font-size: 16px; color: var(--muted); margin-top: 4px;
+  }
+  .vista-v .stage-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--amber); border-radius: 14px;
+    padding: 14px 22px; white-space: nowrap;
+  }
+  .vista-v .stage-badge .dot {
+    width: 10px; height: 10px; background: var(--amber); border-radius: 50%; animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .vista-v .stage-badge .stage-text { font-size: 14px; font-weight: 600; color: var(--amber); }
+  .vista-v .stage-badge .stage-sub { font-size: 12px; color: var(--muted); }
+
+  /* ── I: 信息骨架 ── */
+  .vista-i {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 18px; text-align: center; position: relative; overflow: hidden;
+  }
+  .kpi-card .kpi-val { font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+  .kpi-card .kpi-label { font-size: 13px; color: var(--muted); }
+  .kpi-card .kpi-sub { font-size: 11px; color: var(--dim); margin-top: 4px; }
+  .kpi-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .kpi-card.c1::after { background: var(--grad-green); }
+  .kpi-card.c2::after { background: linear-gradient(135deg, #d97706, #fbbf24); }
+  .kpi-card.c3::after { background: var(--grad1); }
+  .kpi-card.c4::after { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+  /* ── S: 结构展开 ── */
+  .vista-s {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  /* 左右对比卡片 */
+  .compare-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .cmp-card {
+    border-radius: 12px; border: 1px solid var(--border); padding: 20px;
+  }
+  .cmp-card.old { background: rgba(248,113,113,.04); }
+  .cmp-card.new { background: rgba(52,211,153,.04); }
+  .cmp-card .cmp-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; margin-bottom: 10px;
+  }
+  .cmp-card .cmp-badge.old-badge { background: rgba(248,113,113,.15); color: var(--red); }
+  .cmp-card .cmp-badge.new-badge { background: rgba(52,211,153,.15); color: var(--green); }
+  .cmp-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .cmp-card ul { list-style: none; }
+  .cmp-card li { font-size: 13px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid rgba(37,37,74,.4); }
+  .cmp-card li:last-child { border-bottom: none; }
+  .cmp-card .highlight { font-size: 13px; color: var(--amber); margin-top: 10px; font-weight: 600; }
+
+  /* 对照组表格 */
+  .ctrl-block {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px;
+  }
+  .ctrl-block h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .ctrl-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ctrl-table th {
+    padding: 10px 14px; text-align: left; font-weight: 600; color: var(--p1);
+    border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .ctrl-table td {
+    padding: 10px 14px; color: var(--muted); border-bottom: 1px solid rgba(37,37,74,.4);
+  }
+  .ctrl-table .win { color: var(--green); font-weight: 700; }
+  .ctrl-table .bad { color: var(--red); }
+  .ctrl-table .delta { color: var(--amber); font-weight: 700; }
+
+  /* ── T: 叙事支撑 ── */
+  .vista-t {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px;
+  }
+  .trend-mini {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px;
+  }
+  .trend-mini h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .trend-mini .chart-mini { width: 100%; height: 220px; }
+  .case-block {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  }
+  .case-block h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .case-block p { font-size: 13px; color: var(--muted); }
+  .case-links { display: flex; gap: 10px; }
+  .case-link {
+    flex: 1; padding: 10px 14px; border-radius: 10px; text-align: center;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    border: 1px solid;
+  }
+  .case-link.before { background: rgba(248,113,113,.08); color: var(--red); border-color: rgba(248,113,113,.3); }
+  .case-link.after { background: rgba(52,211,153,.08); color: var(--green); border-color: rgba(52,211,153,.3); }
+
+  /* ── A: 行动收口 ── */
+  .vista-a {
+    background: linear-gradient(135deg, rgba(99,102,241,.08), rgba(168,85,247,.04));
+    border: 1px solid rgba(99,102,241,.25); border-radius: 16px;
+    padding: 20px 28px; display: flex; align-items: center; gap: 24px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .vista-a .a-label { font-size: 12px; color: var(--p1); letter-spacing: 2px; font-weight: 600; }
+  .vista-a .stage-node {
+    padding: 10px 18px; border-radius: 10px; text-align: center; min-width: 100px;
+  }
+  .vista-a .stage-node.current {
+    background: var(--card); border: 1px solid var(--amber);
+  }
+  .vista-a .stage-node .s-title { font-size: 13px; font-weight: 600; }
+  .vista-a .stage-node .s-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .vista-a .stage-arrow { color: var(--p1); font-size: 20px; }
+  .vista-a .a-tagline {
+    font-size: 13px; color: var(--amber); font-weight: 600; margin-left: auto;
+    text-align: right; line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .vista-i { grid-template-columns: 1fr 1fr; }
+    .vista-s { grid-template-columns: 1fr; }
+    .vista-t { grid-template-columns: 1fr; }
+    .vista-v { flex-direction: column; align-items: flex-start; }
+    .vista-v .title-block h1 { font-size: 28px; }
+    .vista-a { flex-direction: column; text-align: center; }
+    .vista-a .a-tagline { margin-left: 0; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- ═══ V: 视觉钩子 ═══ -->
+  <div class="vista-v">
+    <div class="title-block">
+      <h1>人格化转型 · 第一阶段<em>「干成情感」</em></h1>
+      <p class="one-liner">让观众记住"这个人"，而不是"这条内容" &nbsp;|&nbsp; 社群团队 × 泛知识业务 · 共建实验</p>
+    </div>
+    <div class="stage-badge">
+      <div class="dot"></div>
+      <div>
+        <div class="stage-text">🔄 进行中</div>
+        <div class="stage-sub">方式已验证有效<br/>正在解决持续性</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ I: 信息骨架 ═══ -->
+  <div class="vista-i">
+    <div class="kpi-card c1">
+      <div class="kpi-val" style="color:var(--green);">+309%</div>
+      <div class="kpi-label">2d4k 供给峰值提升</div>
+      <div class="kpi-sub">转型组 vs 转型前</div>
+    </div>
+    <div class="kpi-card c2">
+      <div class="kpi-val" style="color:var(--amber);">9.4 篇</div>
+      <div class="kpi-label">人均周供稿（中位数）</div>
+      <div class="kpi-sub">未参与组仅 1.0 篇 · 9 倍差距</div>
+    </div>
+    <div class="kpi-card c3">
+      <div class="kpi-val" style="color:var(--p1);">119 人</div>
+      <div class="kpi-label">完成转型</div>
+      <div class="kpi-sub">562 → 281 → 198 → 119</div>
+    </div>
+    <div class="kpi-card c4">
+      <div class="kpi-val" style="color:var(--amber);">588 元</div>
+      <div class="kpi-label">单人现金成本</div>
+      <div class="kpi-sub">7 万撬动 119 人转型</div>
+    </div>
+  </div>
+
+  <!-- ═══ S: 结构展开 ═══ -->
+  <div class="vista-s">
+    <!-- 左右对比 -->
+    <div class="compare-row">
+      <div class="cmp-card old">
+        <span class="cmp-badge old-badge">❌ 非人格化</span>
+        <h3>观众追的是"事"</h3>
+        <ul>
+          <li>二创搬运 / AI生成 / 纯文案配音</li>
+          <li>没有真人主体，内容可替代</li>
+          <li>观众看完就忘，不关注作者</li>
+          <li>涨粉快但无法变现——粉丝不认人</li>
+        </ul>
+        <div class="highlight">泛知识 68.7% 是非人格化<br/>≈ 33,000 作者</div>
+      </div>
+      <div class="cmp-card new">
+        <span class="cmp-badge new-badge">✅ 人格化</span>
+        <h3>观众追的是"人"</h3>
+        <ul>
+          <li>真人出镜 + 真人声音 + 有立场</li>
+          <li>有鲜明的人设形象</li>
+          <li>观众记住"这个人值得信"</li>
+          <li>粉丝认人——卖啥都愿意买单</li>
+        </ul>
+        <div class="highlight">大空间 · 大收益<br/>倍比 &gt; 1.24 = 显著收益</div>
+      </div>
+    </div>
+
+    <!-- 对照组表格 -->
+    <div class="ctrl-block">
+      <h3>效果是我们带来的，不是自然增长</h3>
+      <table class="ctrl-table">
+        <thead>
+          <tr><th>指标（环比变化）</th><th>转型组<br/>119人</th><th>对照组<br/>同期未参与</th><th>差异</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>正常作品供稿</td>
+            <td class="win">+59.9%</td>
+            <td class="bad">-9.7%</td>
+            <td class="delta">+69.6pp</td>
+          </tr>
+          <tr>
+            <td>2d4k 作品供稿</td>
+            <td class="win">+309.4%</td>
+            <td>+22.1%</td>
+            <td class="delta">+287.3pp</td>
+          </tr>
+          <tr>
+            <td>2d4k 转化率</td>
+            <td class="win">+9.1pp</td>
+            <td>+2.3pp</td>
+            <td class="delta">+6.8pp</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--dim);margin-top:12px;text-align:center;">
+        对照组正常供稿甚至下跌（-9.7%）→ 效果来自体系介入，非自然趋势
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══ T: 叙事支撑 ═══ -->
+  <div class="vista-t">
+    <!-- 趋势小图 -->
+    <div class="trend-mini">
+      <h3>效果有提升，但持续性仍需验证</h3>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:8px;">已完成组 2d4k 占比：7.4% → 12.1% → 16.8% → <strong style="color:var(--green);">19.2%</strong> → 11.6%（干预期结束后回落）</p>
+      <div class="chart-mini" id="chart-trend-mini"></div>
+    </div>
+
+    <!-- 作者案例 -->
+    <div class="case-block">
+      <h3>📹 作者案例：从"二创搬运"到"真人出镜"</h3>
+      <p>同一个作者，转型前做文字内容，转型后真人出镜做情感内容。观众记住的不再是那条内容，而是这个人。</p>
+      <div class="case-links">
+        <a href="https://admin.p.adm-corp.kuaishou.com/frontend/archives/index.html#/archives/video/home?photoId=187286865937" target="_blank" class="case-link before">查看转型前作品</a>
+        <a href="https://admin.p.adm-corp.kuaishou.com/frontend/archives/index.html#/archives/video/home?photoId=188438589324" target="_blank" class="case-link after">查看转型后作品</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ A: 行动收口 ═══ -->
+  <div class="vista-a">
+    <span class="a-label">发展路径</span>
+    <div class="stage-node current">
+      <div class="s-title" style="color:var(--amber);">🔄 干成情感</div>
+      <div class="s-desc">婚姻家庭已验证<br/>正在深入保障持续性</div>
+    </div>
+    <span class="stage-arrow">→</span>
+    <div class="stage-node">
+      <div class="s-title">📋 干成泛知识</div>
+      <div class="s-desc">戏曲·财经军事法律<br/>教育·健康等品类复制</div>
+    </div>
+    <span class="stage-arrow">→</span>
+    <div class="stage-node">
+      <div class="s-title" style="color:var(--muted);">🎯 拓展更多业务</div>
+      <div class="s-desc">体系可服务任何<br/>内容供给侧需求</div>
+    </div>
+    <div class="a-tagline">
+      ⚠️ 当前核心命题<br/>已验证方式有效（+309%）<br/>但干预结束后效果会自然衰减<br/>如何让转型效果<strong>持续、不自退</strong>？
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>
+// 趋势小图
+(function(){
+  var c = echarts.init(document.getElementById('chart-trend-mini'));
+  var weeks = ['16周','17周','18周','19周','20周'];
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {trigger:'axis'},
+    legend: {
+      data:['已完成·2d4k占比','已完成·正常供稿','未参与·正常供稿'],
+      textStyle:{color:'#8888aa',fontSize:10}, top: 0, itemWidth: 12, itemHeight: 8
+    },
+    grid: {left:'3%',right:'4%',bottom:'3%',top:'38px',containLabel:true},
+    xAxis: {type:'category',data:weeks,axisLabel:{color:'#8888aa',fontSize:10},axisLine:{lineStyle:{color:'#25254a'}}},
+    yAxis: [
+      {type:'value',name:'供稿(篇)',nameTextStyle:{color:'#8888aa',fontSize:9},axisLabel:{color:'#8888aa',fontSize:9},splitLine:{lineStyle:{color:'#25254a'}}},
+      {type:'value',name:'占比(%)',nameTextStyle:{color:'#34d399',fontSize:9},axisLabel:{color:'#8888aa',fontSize:9},splitLine:{show:false}}
+    ],
+    series:[
+      {name:'已完成·2d4k占比',type:'line',yAxisIndex:1,data:[7.4,12.1,16.8,19.2,11.6],
+        lineStyle:{width:2.5,color:'#34d399'},itemStyle:{color:'#34d399'},symbol:'diamond',symbolSize:8,
+        markLine:{silent:true,data:[{yAxis:19.2,label:{formatter:'峰值',fontSize:9,color:'#34d399'}}],lineStyle:{color:'#34d399',type:'dashed',width:1}}},
+      {name:'已完成·正常供稿',type:'line',data:[16.2,18.5,22.1,20.4,17.8],
+        lineStyle:{width:2,color:'#818cf8'},itemStyle:{color:'#818cf8'},symbol:'circle',symbolSize:5},
+      {name:'未参与·正常供稿',type:'line',data:[7.6,7.2,7.4,7.0,6.8],
+        lineStyle:{width:1.5,color:'#94a3b8',type:'dashed'},itemStyle:{color:'#94a3b8'},symbol:'circle',symbolSize:4}
+    ]
+  });
+})();
+window.addEventListener('resize', () => {
+  var inst = echarts.getInstanceByDom(document.getElementById('chart-trend-mini'));
+  if(inst) inst.resize();
+});
+</script>
+</body>
+</html>

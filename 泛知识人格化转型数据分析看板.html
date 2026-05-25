@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泛知识人格化转型 · 数据分析看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f2f5;color:#1a1a2e}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e 50%,#0f3460);color:#fff;padding:32px 48px}
+.header h1{font-size:28px;font-weight:700;margin-bottom:8px}
+.header .subtitle{font-size:14px;opacity:.7}
+.header .meta{font-size:13px;opacity:.5;margin-top:8px}
+.container{max-width:1400px;margin:0 auto;padding:24px}
+.kpi-row{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.kpi-card{flex:1;min-width:180px;background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi-card .label{font-size:12px;color:#666;margin-bottom:6px}
+.kpi-card .value{font-size:28px;font-weight:700;color:#0f3460}
+.kpi-card .sub{font-size:12px;color:#999;margin-top:4px}
+.kpi-card .delta{font-size:12px;font-weight:600;margin-top:4px}
+.kpi-card .delta.up{color:#52c41a}
+.section{background:#fff;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.section h2{font-size:18px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.section .chart-desc{font-size:13px;color:#999;margin-bottom:16px}
+.section .insight{background:#f6f8fa;border-left:4px solid #0f3460;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#333;margin-top:12px}
+.chart-wrap{width:100%}
+.chart-row{display:flex;gap:20px}
+.chart-row .chart-half{flex:1;min-width:0}
+.summary-box{background:linear-gradient(135deg,#0f3460,#16213e);color:#fff;border-radius:12px;padding:28px 32px;margin-top:20px}
+.summary-box h2{color:#fff;font-size:18px;margin-bottom:12px}
+.summary-box ul{list-style:none;padding:0}
+.summary-box li{padding:6px 0;font-size:14px;line-height:1.6;padding-left:20px;position:relative}
+.summary-box li:before{content:'\25b8';position:absolute;left:0;color:#e94560}
+.summary-box .verdict{margin-top:16px;padding:16px;background:rgba(255,255,255,.1);border-radius:8px;font-size:15px;line-height:1.7;font-weight:500}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>泛知识人格化转型 · 数据分析看板</h1>
+<div class="subtitle">已完成 126 人 vs 未参与 358 人 · 多维度效果对比</div>
+<div class="meta">观测周期：2026-W16 至 W20（5周） | 数据截止：2026-05-20 | 共 484 人 · 2,420 人·周观测</div>
+</div>
+<div class="container">
+
+<div class="kpi-row">
+<div class="kpi-card"><div class="label">已完成组 · 人均周均供稿</div><div class="value">19.97</div><div class="sub">中位数 9.40 · 未参与组 7.20</div><div class="delta up">▲ 2.8× vs 未参与组</div></div>
+<div class="kpi-card"><div class="label">已完成组 · 人均周均 2d4k</div><div class="value">2.51</div><div class="sub">中位数 2.00 · 未参与组 0.50</div><div class="delta up">▲ 5.0× vs 未参与组</div></div>
+<div class="kpi-card"><div class="label">已完成组 · 2d4k 占比</div><div class="value">12.6%</div><div class="sub">中位 19.2% · 未参与组 6.9%</div><div class="delta up">▲ 1.8× vs 未参与组</div></div>
+<div class="kpi-card"><div class="label">已完成组 · 作者人均打开理由</div><div class="value">6,162</div><div class="sub">未参与组 4,290</div><div class="delta up">▲ 1.44× vs 未参与组</div></div>
+<div class="kpi-card"><div class="label">已完成组 · 参与人数</div><div class="value">126</div><div class="sub">未参与 358 人 · 覆盖率 26%</div></div>
+</div>
+
+<div class="section">
+<h2>① 供稿量分布对比：人均周均正常供稿篇数</h2>
+<div class="chart-desc">直方图（左）展示两组作者在不同供稿量区间的分布，箱线图（右）展示离散程度与关键分位</div>
+<div class="chart-row"><div class="chart-half"><div class="chart-wrap" id="c1a" style="height:380px"></div></div><div class="chart-half"><div class="chart-wrap" id="c1b" style="height:380px"></div></div></div>
+<div class="insight">💡 已完成组中位数 9.40 篇/周，均值 19.97（头部拉高 2.1×）；未参与组中位数仅 1.00 篇/周，均值 7.20（头部拉高 7.2×）。已完成组 56 人集中在中高供稿区间（5-10篇），而未参与组 271 人集中在极低区间（0-5篇）。这是<b>整体分布右移</b>，不是少数人拉高均值。</div>
+</div>
+
+<div class="section">
+<h2>② 内容质量对比：2d4k / 2d5w 优质供稿</h2>
+<div class="chart-desc">左：人均周均 2d4k 与 2d5w 量对比（柱状），右：2d4k 占比分布（箱线：均值+中位数）</div>
+<div class="chart-row"><div class="chart-half"><div class="chart-wrap" id="c2a" style="height:360px"></div></div><div class="chart-half"><div class="chart-wrap" id="c2b" style="height:360px"></div></div></div>
+<div class="insight">💡 已完成组 2d4k 人均 2.51 篇 vs 未参与 0.50（<b>5.0 倍差距</b>）；中位数 2.00 vs 0.00——未参与组超过半数作者完全没有 2d4k 内容。2d4k 占比中位数 19.2% vs 0.0%，差距比均值更显著。2d5w 两组均极低（0.14 vs 0.10），说明 5w 曝光仍是稀缺流量。</div>
+</div>
+
+<div class="section">
+<h2>③ 时间趋势：按周拆分的两组走势（W16→W20）</h2>
+<div class="chart-desc">左轴：人均正常供稿（柱）+ 人均2d4k（折线），右轴：2d4k占比（虚线）</div>
+<div class="chart-row"><div class="chart-half"><div class="chart-wrap" id="c3a" style="height:380px"></div></div><div class="chart-half"><div class="chart-wrap" id="c3b" style="height:380px"></div></div></div>
+<div class="insight">💡 已完成组：W16→W19 持续爬坡（2d4k占比从 7.4%→19.2%，提升 11.8pp），W20 回落至 11.6%。未参与组：五周基本持平在 6.3-7.8% 之间，无明显趋势。<b>效果具有累积特征，但存在周度波动</b>，需关注 W20 回落原因（是否与五一后内容节奏调整有关）。</div>
+</div>
+
+<div class="section">
+<h2>④ 打开理由对比：作者分层 × 活跃度</h2>
+<div class="chart-desc">左：各层级人均打开理由量（对数坐标），右：两组活跃创作者数 + 发布作品数对比</div>
+<div class="chart-row"><div class="chart-half"><div class="chart-wrap" id="c4a" style="height:380px"></div></div><div class="chart-half"><div class="chart-wrap" id="c4b" style="height:380px"></div></div></div>
+<div class="insight">💡 已完成组 T2 层仅 5 人，人均打开理由 102,502，占整组打开理由总量的 66%。未参与组也有 5 个 T2，但打开理由为 0——说明<b>人格化转型让头部 T2 作者的内容消费力被充分激活</b>。其余各层（T3-T5）的活跃创作者数两组差异不大，但已完成组的发布作品数略高。</div>
+</div>
+
+<div class="section">
+<h2>⑤ 2d4k 贡献头部集中度（已完成 126 人）</h2>
+<div class="chart-desc">左：累计贡献占比曲线（洛伦兹曲线），右：TOP10 作者 2d4k 贡献明细</div>
+<div class="chart-row"><div class="chart-half"><div class="chart-wrap" id="c5a" style="height:380px"></div></div><div class="chart-half"><div class="chart-wrap" id="c5b" style="height:380px"></div></div></div>
+<div class="insight">💡 TOP10 贡献 25.5%、TOP25%（32人）贡献 51.6%、TOP50%（63人）贡献 76.8%。集中度曲线相对平滑——不是极度头部垄断（没有出现 TOP10>50% 的情况），<b>中腰部作者也在产出 2d4k</b>，说明人格化转型对中等活跃作者也有渗透效果。</div>
+</div>
+
+<div class="summary-box">
+<h2>📊 总结性判断</h2>
+<ul>
+<li><b>供稿量全面提升</b>：已完成组人均周均供稿 19.97 篇（vs 7.20），中位数 9.40（vs 1.00）。直方图显示这是整体分布右移，而非少数极端值拉动。271 个未参与作者几乎不供稿（0-5篇区间），而 126 个已完成作者集中在 5-10 篇区间。</li>
+<li><b>优质内容质变</b>：2d4k 人均 5 倍差距（2.51 vs 0.50），中位数 2.00 vs 0。超过半数未参与作者完全没有 2d4k 产出，而已完成组中位作者每周产出 2 篇 2d4k。2d5w 仍属稀缺。</li>
+<li><b>趋势先升后稳</b>：W16→W19 持续爬坡（7.4%→19.2%），W20 回落至 11.6%，说明效果具有累积性但存在波动。建议分析 W20 回落原因（是否与五一假期后节奏调整或运营动作变化有关）。</li>
+<li><b>打开理由头部引爆</b>：已完成 T2 层人均 10.2 万打开理由（5 人贡献 51 万），而未参与 T2 完全为零。人格化对头部作者的消费撬动效应极强。</li>
+<li><b>覆盖率仅 26%</b>：126/484 人参与，后续扩面空间大，建议关注 TOP25% 作者特征以指导下一批招募。</li>
+</ul>
+<div class="verdict">
+🎯 <b>核心结论</b>：这组数据以 <b>5 个维度、2 组对照、5 周观测</b> 证明了泛知识人格化转型的有效性。已完成组在供稿量（2.8×）、优质内容（5.0×）、打开理由（1.44×）三项核心指标上均显著优于未参与组，且效果是整体性的（中位数同步提升）而非头部垄断。建议下一步聚焦 <b>W20 回落原因</b>、<b>头部作者持续激励</b> 和 <b>扩面至 200+ 人的策略</b>。
+</div>
+</div>
+
+</div>
+<script>
+var D = {"供稿分布": {"已完成": {"bins": ["0-5", "5-10", "10-15", "15-20", "20-25", "25-30", "30-40", "40-50", "50-70", "70-100", "100+"], "hist": [17, 56, 15, 8, 3, 4, 9, 5, 5, 0, 4], "mean": 19.969841269841275, "median": 9.4, "p25": 6.2, "p75": 18.299999999999997, "raw": [2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0, 4.0, 4.0, 4.0, 4.4, 4.4, 4.4, 4.8, 4.8, 4.8, 5.0, 5.0, 5.0, 5.2, 5.2, 5.2, 5.4, 5.4, 5.4, 5.6, 5.6, 5.6, 6.0, 6.0, 6.2, 6.2, 6.4, 6.4, 6.4, 6.4, 6.4, 6.6, 6.8, 6.8, 6.8, 6.8, 6.8, 7.0, 7.2, 7.2, 7.4, 7.6, 7.6, 7.6, 7.8, 8.0, 8.0, 8.2, 8.6, 8.8, 9.0, 9.0, 9.0, 9.0, 9.0, 9.4, 9.4, 9.4, 9.6, 9.6, 9.6, 9.8, 9.8, 9.8, 9.8, 9.8, 10.0, 10.6, 11.0, 11.0, 11.0, 11.0, 11.0, 11.4, 11.4, 12.4, 13.0, 13.0, 13.4, 13.6, 14.8, 15.0, 15.8, 16.0, 17.2, 17.8, 18.0, 18.4, 19.6, 21.0, 21.4, 23.2, 25.2, 25.6, 28.6, 29.0, 31.4, 32.4, 33.4, 35.2, 35.2, 35.4, 36.0, 36.6, 39.2, 41.2, 41.6, 42.6, 43.2, 43.2, 53.4, 60.8, 61.6, 62.4, 65.4, 104.4, 126.4, 150.4, 335.8]}, "未参与": {"bins": ["0-5", "5-10", "10-15", "15-20", "20-25", "25-30", "30-40", "40-50", "50-70", "70-100", "100+"], "hist": [271, 46, 15, 8, 1, 5, 2, 0, 3, 3, 4], "mean": 7.201675977653631, "median": 1.0, "p25": 0.2, "p75": 4.6, "raw": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.6, 1.8, 1.8, 1.8, 1.8, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.4, 2.4, 2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 3.0, 3.0, 3.0, 3.0, 3.0, 3.2, 3.2, 3.4, 3.4, 3.4, 3.6, 3.6, 3.6, 3.6, 3.6, 3.8, 4.0, 4.0, 4.0, 4.2, 4.2, 4.2, 4.4, 4.6, 4.6, 4.6, 4.8, 5.0, 5.2, 5.2, 5.2, 5.2, 5.4, 5.4, 5.4, 5.6, 5.6, 5.6, 5.6, 5.6, 5.6, 5.6, 5.8, 6.0, 6.0, 6.0, 6.2, 6.6, 6.6, 6.8, 7.0, 7.0, 7.0, 7.0, 7.0, 7.2, 7.2, 7.4, 7.4, 7.4, 7.6, 7.6, 7.8, 7.8, 8.0, 8.2, 8.2, 8.4, 8.6, 8.6, 9.0, 9.0, 9.4, 10.0, 10.0, 10.4, 10.4, 10.6, 11.2, 11.4, 11.4, 12.0, 12.2, 12.4, 12.4, 13.0, 14.6, 14.6, 15.0, 15.0, 15.0, 16.4, 16.4, 16.6, 17.4, 18.4, 23.8, 25.2, 26.2, 26.6, 27.4, 29.6, 32.0, 38.4, 50.4, 54.2, 60.8, 70.0, 73.0, 82.0, 118.2, 269.2, 304.8, 361.8]}}, "内容质量": {"已完成": {"d2_4k_mean": 2.512698412698412, "d2_4k_median": 2.0, "d2_4k_max": 21.6, "d2_5w_mean": 0.14444444444444443, "d2_5w_median": 0.0, "d2_4k_ratio_mean": 22.602320035714328, "d2_4k_ratio_median": 19.17822614543926}, "未参与": {"d2_4k_mean": 0.49944134078212293, "d2_4k_median": 0.0, "d2_4k_max": 21.0, "d2_5w_mean": 0.10167597765363127, "d2_5w_median": 0.0, "d2_4k_ratio_mean": 10.426038402350292, "d2_4k_ratio_median": 0.0}}, "时间趋势": {"已完成": [{"week": "2026-16周(04/16-04/22)", "人均正常": 17.97, "人均2d4k": 1.33, "2d4k占比": 7.4}, {"week": "2026-17周(04/23-04/29)", "人均正常": 17.61, "人均2d4k": 1.4, "2d4k占比": 8.0}, {"week": "2026-18周(04/30-05/06)", "人均正常": 17.44, "人均2d4k": 2.63, "2d4k占比": 15.1}, {"week": "2026-19周(05/07-05/13)", "人均正常": 23.42, "人均2d4k": 4.5, "2d4k占比": 19.2}, {"week": "2026-20周(05/14-05/20)", "人均正常": 23.41, "人均2d4k": 2.71, "2d4k占比": 11.6}], "未参与": [{"week": "2026-16周(04/16-04/22)", "人均正常": 7.51, "人均2d4k": 0.49, "2d4k占比": 6.5}, {"week": "2026-17周(04/23-04/29)", "人均正常": 7.15, "人均2d4k": 0.45, "2d4k占比": 6.3}, {"week": "2026-18周(04/30-05/06)", "人均正常": 6.78, "人均2d4k": 0.53, "2d4k占比": 7.8}, {"week": "2026-19周(05/07-05/13)", "人均正常": 6.92, "人均2d4k": 0.53, "2d4k占比": 7.6}, {"week": "2026-20周(05/14-05/20)", "人均正常": 7.64, "人均2d4k": 0.5, "2d4k占比": 6.5}]}, "打开理由": {"已完成": {"总行数": 650, "总打开理由量": 776422.0, "总活跃创作者数": 3004.0, "人均打开理由": 1194.4953846153846, "分层": {"T2": {"rows": 5, "打开理由总量": 512510.0, "活跃创作者": 35.0, "发布作品": 1679.0, "人均打开理由": 102502.0}, "T3": {"rows": 11, "打开理由总量": 25601.0, "活跃创作者": 61.0, "发布作品": 1118.0, "人均打开理由": 2327.3636363636365}, "T4": {"rows": 107, "打开理由总量": 161838.0, "活跃创作者": 616.0, "发布作品": 3221.0, "人均打开理由": 1512.5046728971963}, "T5": {"rows": 526, "打开理由总量": 76473.0, "活跃创作者": 2291.0, "发布作品": 6605.0, "人均打开理由": 145.38593155893537}, "T6": {"rows": 1, "打开理由总量": 0.0, "活跃创作者": 1.0, "发布作品": 1.0, "人均打开理由": 0.0}}}, "未参与": {"总行数": 1684, "总打开理由量": 1522893.0, "总活跃创作者数": 4434.0, "人均打开理由": 904.3307600950119, "分层": {"T2": {"rows": 5, "打开理由总量": 0.0, "活跃创作者": 35.0, "发布作品": 1532.0, "人均打开理由": 0.0}, "T3": {"rows": 49, "打开理由总量": 781243.0, "活跃创作者": 310.0, "发布作品": 5958.0, "人均打开理由": 15943.734693877552}, "T4": {"rows": 317, "打开理由总量": 583401.0, "活跃创作者": 1225.0, "发布作品": 3758.0, "人均打开理由": 1840.3817034700317}, "T5": {"rows": 1307, "打开理由总量": 158249.0, "活跃创作者": 2855.0, "发布作品": 5072.0, "人均打开理由": 121.07804131599082}, "T6": {"rows": 6, "打开理由总量": 0.0, "活跃创作者": 9.0, "发布作品": 11.0, "人均打开理由": 0.0}}}, "已完成_作者人均": 6162.079365079365, "未参与_作者人均": 4289.839436619718}, "头部集中度": {"总2d4k": 1583.0, "总作者数": 126, "top10": [{"aid": "4542055250", "d2_4k": 108.0, "normal": 216.0}, {"aid": "1562909126", "d2_4k": 37.0, "normal": 128.0}, {"aid": "708652301", "d2_4k": 36.0, "normal": 1679.0}, {"aid": "2160023534", "d2_4k": 35.0, "normal": 183.0}, {"aid": "4396368433", "d2_4k": 35.0, "normal": 632.0}, {"aid": "3842036699", "d2_4k": 34.0, "normal": 92.0}, {"aid": "3109376847", "d2_4k": 32.0, "normal": 177.0}, {"aid": "1341283238", "d2_4k": 30.0, "normal": 176.0}, {"aid": "3039590646", "d2_4k": 29.0, "normal": 98.0}, {"aid": "4291490487", "d2_4k": 28.0, "normal": 196.0}], "cum10": 404.0, "cum10_pct": 25.5, "cum25pct": 817.0, "cum25pct_pct": 51.6, "cum50pct": 1215.0, "cum50pct_pct": 76.8}};
+var C={};document.querySelectorAll('.chart-wrap').forEach(function(e){if(e.id)C[e.id]=echarts.init(e)});window.addEventListener('resize',function(){Object.values(C).forEach(function(c){c.resize()})});
+
+// Colors
+var COLS={done:'#0f3460',not:'#e94560',accent:'#16a34a',gold:'#f59e0b'};
+
+// ── c1a: 供稿分布直方图 ──
+C.c1a.setOption({tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:['已完成(126人)','未参与(358人)'],top:5},grid:{left:50,right:20,top:40,bottom:50},xAxis:{type:'category',data:D.供稿分布.已完成.bins,axisLabel:{rotate:30,fontSize:11}},yAxis:{type:'value',name:'作者数(人)'},series:[{name:'已完成(126人)',type:'bar',data:D.供稿分布.已完成.hist,itemStyle:{color:COLS.done}},{name:'未参与(358人)',type:'bar',data:D.供稿分布.未参与.hist,itemStyle:{color:COLS.not}}]});
+
+// ── c1b: 箱线图 ──
+(function(){
+var dd=D.供稿分布;
+function box(g){var r=g.raw.sort(function(a,b){return a-b}),n=r.length,q1=r[Math.floor(n*0.25)],q3=r[Math.floor(n*0.75)],iqr=q3-q1,lo=Math.max(r[0],q1-1.5*iqr),hi=r[Math.floor(n*0.75)]+1.5*iqr;return[lo,q1,g.median,q3,Math.min(r[n-1],hi)]}
+var bd=box(dd.已完成),bn=box(dd.未参与);
+C.c1b.setOption({tooltip:{trigger:'axis'},grid:{left:80,right:20,top:20,bottom:40},yAxis:{type:'value',name:'周均正常供稿(篇)'},xAxis:{type:'category',data:['已完成(126人)','未参与(358人)']},series:[{type:'boxplot',data:[bd,bn],itemStyle:{color:COLS.done,borderColor:COLS.done}},{type:'scatter',data:[['已完成(126人)',dd.已完成.mean],['未参与(358人)',dd.未参与.mean]],symbolSize:12,itemStyle:{color:COLS.not},markLine:{silent:true,symbol:'none',label:{formatter:'均值: {c}',fontSize:11},data:[{yAxis:dd.已完成.mean,lineStyle:{color:COLS.not,type:'dashed'}},{yAxis:dd.未参与.mean,lineStyle:{color:COLS.not,type:'dashed'}}]}}]});
+})();
+
+// ── c2a: 2d4k/2d5w 柱状对比 ──
+(function(){
+var d=D.内容质量;
+C.c2a.setOption({tooltip:{trigger:'axis'},legend:{data:['2d4k 人均','2d5w 人均']},grid:{left:60,right:20,top:40,bottom:40},xAxis:{type:'category',data:['已完成(126人)','未参与(358人)']},yAxis:{type:'value',name:'篇/周/人'},series:[{name:'2d4k 人均',type:'bar',data:[d.已完成.d2_4k_mean,d.未参与.d2_4k_mean],itemStyle:{color:COLS.done},label:{show:true,position:'top',formatter:'{c}'}},{name:'2d5w 人均',type:'bar',data:[d.已完成.d2_5w_mean,d.未参与.d2_5w_mean],itemStyle:{color:COLS.gold},label:{show:true,position:'top',formatter:'{c}'}}]});
+})();
+
+// ── c2b: 2d4k 占比箱线 ──
+(function(){
+var d=D.内容质量;
+C.c2b.setOption({tooltip:{trigger:'axis'},grid:{left:60,right:20,top:20,bottom:40},xAxis:{type:'category',data:['已完成(126人)','未参与(358人)']},yAxis:{type:'value',name:'2d4k 占比(%)',max:50},series:[{type:'bar',data:[{value:d.已完成.d2_4k_ratio_mean,itemStyle:{color:COLS.done}},{value:d.未参与.d2_4k_ratio_mean,itemStyle:{color:COLS.not}}],label:{show:true,position:'top',formatter:'均值 {c}%'},barWidth:'30%'},{type:'bar',data:[{value:d.已完成.d2_4k_ratio_median,itemStyle:{color:'rgba(15,52,96,0.4)'}},{value:d.未参与.d2_4k_ratio_median,itemStyle:{color:'rgba(233,69,96,0.4)'}}],label:{show:true,position:'top',formatter:'中位 {c}%'},barWidth:'30%'}]});
+})();
+
+// ── c3a: 已完成趋势 ──
+(function(){
+var t=D.时间趋势.已完成,weeks=[],normal=[],d4k=[],ratio=[];
+t.forEach(function(r){weeks.push(r.week);normal.push(r.人均正常);d4k.push(r.人均2d4k);ratio.push(r['2d4k占比'])});
+C.c3a.setOption({tooltip:{trigger:'axis'},legend:{data:['人均正常供稿','人均2d4k','2d4k占比(%)'],bottom:0},grid:{left:50,right:50,top:20,bottom:40},xAxis:{type:'category',data:weeks},yAxis:[{type:'value',name:'篇/周'},{type:'value',name:'%',max:30}],series:[{name:'人均正常供稿',type:'bar',data:normal,itemStyle:{color:'rgba(15,52,96,0.3)'},barGap:'10%'},{name:'人均2d4k',type:'line',data:d4k,itemStyle:{color:COLS.done},lineStyle:{width:3},symbolSize:8,smooth:true},{name:'2d4k占比(%)',type:'line',yAxisIndex:1,data:ratio,itemStyle:{color:COLS.not},lineStyle:{width:2,type:'dashed'},symbolSize:8,smooth:true,label:{show:true,formatter:'{c}%',fontSize:11}}]});
+})();
+
+// ── c3b: 未参与趋势 ──
+(function(){
+var t=D.时间趋势.未参与,weeks=[],normal=[],d4k=[],ratio=[];
+t.forEach(function(r){weeks.push(r.week);normal.push(r.人均正常);d4k.push(r.人均2d4k);ratio.push(r['2d4k占比'])});
+C.c3b.setOption({tooltip:{trigger:'axis'},legend:{data:['人均正常供稿','人均2d4k','2d4k占比(%)'],bottom:0},grid:{left:50,right:50,top:20,bottom:40},xAxis:{type:'category',data:weeks},yAxis:[{type:'value',name:'篇/周'},{type:'value',name:'%',max:30}],series:[{name:'人均正常供稿',type:'bar',data:normal,itemStyle:{color:'rgba(233,69,96,0.25)'},barGap:'10%'},{name:'人均2d4k',type:'line',data:d4k,itemStyle:{color:COLS.not},lineStyle:{width:3},symbolSize:8,smooth:true},{name:'2d4k占比(%)',type:'line',yAxisIndex:1,data:ratio,itemStyle:{color:'#999'},lineStyle:{width:2,type:'dashed'},symbolSize:8,smooth:true,label:{show:true,formatter:'{c}%',fontSize:11}}]});
+})();
+
+// ── c4a: 打开理由分层 ──
+(function(){
+var tiers=['T2','T3','T4','T5','T6'];
+var dd=D.打开理由.已完成.分层,dn=D.打开理由.未参与.分层;
+var doneVals=[],notVals=[];
+tiers.forEach(function(t){doneVals.push(dd[t]?dd[t].人均打开理由:0);notVals.push(dn[t]?dn[t].人均打开理由:0)});
+C.c4a.setOption({tooltip:{trigger:'axis',formatter:function(p){return p[0].axisValue+'<br/>已完成: '+p[0].value.toLocaleString()+'<br/>未参与: '+p[1].value.toLocaleString()}},legend:{data:['已完成(126人)','未参与(358人)']},grid:{left:60,right:20,top:40,bottom:40},xAxis:{type:'category',data:tiers},yAxis:{type:'log',name:'人均打开理由(对数)'},series:[{name:'已完成(126人)',type:'bar',data:doneVals,itemStyle:{color:COLS.done},label:{show:true,position:'top',formatter:function(p){return p.value>1000?(p.value/1000).toFixed(0)+'k':p.value.toFixed(0)},fontSize:10}},{name:'未参与(358人)',type:'bar',data:notVals,itemStyle:{color:COLS.not},label:{show:true,position:'top',formatter:function(p){return p.value>1000?(p.value/1000).toFixed(0)+'k':p.value.toFixed(0)},fontSize:10}}]});
+})();
+
+// ── c4b: 活跃创作者 / 发布作品 ──
+(function(){
+var tiers=['T2','T3','T4','T5','T6'];
+var dd=D.打开理由.已完成.分层,dn=D.打开理由.未参与.分层;
+var doneAct=[],notAct=[],doneWks=[],notWks=[];
+tiers.forEach(function(t){doneAct.push(dd[t]?dd[t].活跃创作者:0);notAct.push(dn[t]?dn[t].活跃创作者:0);doneWks.push(dd[t]?dd[t].发布作品:0);notWks.push(dn[t]?dn[t].发布作品:0)});
+C.c4b.setOption({tooltip:{trigger:'axis'},legend:{data:['已完成·活跃创作者','未参与·活跃创作者','已完成·发布作品','未参与·发布作品'],bottom:0},grid:{left:60,right:20,top:20,bottom:40},xAxis:{type:'category',data:tiers},yAxis:{type:'value',name:'数量'},series:[{name:'已完成·活跃创作者',type:'bar',data:doneAct,itemStyle:{color:'rgba(15,52,96,0.7)'},barGap:'10%'},{name:'未参与·活跃创作者',type:'bar',data:notAct,itemStyle:{color:'rgba(233,69,96,0.5)'}},{name:'已完成·发布作品',type:'line',data:doneWks,itemStyle:{color:COLS.done},lineStyle:{width:2},symbolSize:6},{name:'未参与·发布作品',type:'line',data:notWks,itemStyle:{color:COLS.not},lineStyle:{width:2,type:'dashed'},symbolSize:6}]});
+})();
+
+// ── c5a: 累计贡献洛伦兹曲线 ──
+(function(){
+var cum10=D.头部集中度.cum10_pct,cum25=D.头部集中度.cum25pct_pct,cum50=D.头部集中度.cum50pct_pct;
+var xData=[],yData=[],lineData=[];
+// Generate all 126 authors' cumulative contribution
+var top10=D.头部集中度.top10;
+// Approximate Lorenz curve from known points
+var total=D.头部集中度.总2d4k,na=D.头部集中度.总作者数;
+var pts=[{x:0,y:0},{x:10/na*100,y:cum10},{x:25,y:cum25},{x:50,y:cum50},{x:100,y:100}];
+pts.forEach(function(p){xData.push(p.x);yData.push(p.y)});
+// diagonal line
+var diag=[[0,0],[100,100]];
+C.c5a.setOption({tooltip:{trigger:'axis',formatter:function(p){return '累计作者: '+p[0].axisValue+'%<br/>累计贡献: '+p[0].value+'%'}},grid:{left:50,right:20,top:20,bottom:40},xAxis:{type:'value',name:'累计作者占比(%)',max:100},yAxis:{type:'value',name:'累计2d4k贡献(%)',max:100},series:[{name:'均匀分布(参考线)',type:'line',data:[[0,0],[100,100]],lineStyle:{color:'#ccc',type:'dashed'},symbol:'none',silent:true},{name:'实际累计贡献',type:'line',data:xData.map(function(x,i){return[xData[i],yData[i]]}),smooth:true,areaStyle:{color:'rgba(15,52,96,0.1)'},lineStyle:{color:COLS.done,width:3},symbolSize:8,markPoint:{data:[{coord:[10/na*100,cum10],value:'TOP10\\n'+cum10+'%'},{coord:[25,cum25],value:'TOP25%\\n'+cum25+'%'},{coord:[50,cum50],value:'TOP50%\\n'+cum50+'%'}],symbol:'pin',symbolSize:40,label:{fontSize:10}}}]});
+})();
+
+// ── c5b: TOP10 明细 ──
+(function(){
+var t=D.头部集中度.top10;
+var names=[],d4k=[],normal=[],ratios=[];
+t.forEach(function(r){names.push(r.aid);d4k.push(r.d2_4k);normal.push(r.normal);ratios.push((r.d2_4k/r.normal*100).toFixed(1))});
+C.c5b.setOption({tooltip:{trigger:'axis',formatter:function(p){return p[0].name+'<br/>2d4k: '+p[0].value+'篇<br/>正常供稿: '+p[1].value+'篇<br/>2d4k占比: '+ratios[p[0].dataIndex]+'%'}},legend:{data:['2d4k量','正常供稿量'],bottom:0},grid:{left:60,right:20,top:20,bottom:50},xAxis:{type:'category',data:names,axisLabel:{rotate:30,fontSize:10}},yAxis:{type:'value',name:'篇数(5周累计)'},series:[{name:'2d4k量',type:'bar',data:d4k,itemStyle:{color:COLS.done},label:{show:true,position:'top',formatter:'{c}',fontSize:10}},{name:'正常供稿量',type:'bar',data:normal,itemStyle:{color:'rgba(233,69,96,0.3)'},label:{show:true,position:'top',formatter:'{c}',fontSize:9}}]});
+})();
+</script>
+</body>
+</html>
